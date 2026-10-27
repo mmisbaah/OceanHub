@@ -16,6 +16,7 @@ export const appGroups = [
     "title": "Science",
     "apps": [
       ["Science Lagoon", "Science lessons & investigations · Grades 1–6", "https://science.atollingo.com/", "🧪"],
+      ["Science Lagoon Game Zone", "9 science games · 246 missions · Grades 1–6", "https://game-zone.atollingo.com/", "🏝️"],
       ["Solar System Scavenger Hunt", "Solve space clues & explore the solar system", "https://solar.atollingo.com/", "🪐"],
       ["Island Habitat Rescue", "Restore island habitats · 66 science missions · Grades 1–6", "https://habitat.atollingo.com/", "🐢"],
       ["Material Mission", "Test materials & improve an island school · 60 missions · Grades 1–6", "https://material-mission.atollingo.com/", "🔬"],
