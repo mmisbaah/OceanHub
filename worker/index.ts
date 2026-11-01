@@ -29,6 +29,11 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    if (url.hostname === "math-game-zone.atollingo.com") {
+      url.pathname = "/math-game-zone" + url.pathname;
+      return env.ASSETS.fetch(new Request(url, request));
+    }
+
     if (url.pathname === "/math-game-zone") {
       url.pathname += "/";
       return Response.redirect(url.toString(), 308);

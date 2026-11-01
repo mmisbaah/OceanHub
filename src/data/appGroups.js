@@ -4,7 +4,7 @@ export const appGroups = [
     "title": "Mathematics",
     "apps": [
       ["MathLagoon", "Maths lessons, quizzes & games", "https://lagoon.mathlagoon.com/", "🧮"],
-      ["Math Lagoon Game Zone", "500 island missions · Grades 1–5", "https://atollingo.com/math-game-zone/", "⛵"],
+      ["Math Lagoon Game Zone", "500 island missions · Grades 1–5", "https://math-game-zone.atollingo.com/", "⛵"],
       ["Math Explorer", "Daily maths practice", "https://explorer.mathlagoon.com/", "🔎"],
       ["Maths Worksheets", "MathLagoon printable practice", "https://worksheets.mathlagoon.com/", "📝"],
       ["Math Market", "A maths market adventure", "https://mathmarket.atollingo.com/", "🛒"],

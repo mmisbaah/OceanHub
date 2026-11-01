@@ -12,7 +12,7 @@ test('catalog indexes existing resources with unique IDs and valid links',async(
 
 test('home page links to the deployed maths game zone',async()=>{
  const response=await worker.fetch(new Request('http://localhost/',{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
- const html=await response.text();assert.match(html,/Math Lagoon Game Zone/);assert.ok(html.includes('https://atollingo.com/math-game-zone/'));
+ const html=await response.text();assert.match(html,/Math Lagoon Game Zone/);assert.ok(html.includes('https://math-game-zone.atollingo.com/'));
  const game=await readFile(new URL('../dist/client/math-game-zone/index.html',import.meta.url),'utf8');assert.match(game,/atoll\/main.js/);
  await readFile(new URL('../dist/client/math-game-zone/atoll/main.js',import.meta.url));
  await readFile(new URL('../dist/client/math-game-zone/atoll/fonts/fredoka-600.ttf',import.meta.url));
@@ -23,4 +23,9 @@ test('game zone keeps its slash URL and forwards static assets',async()=>{
  const ctx={waitUntil(){},passThroughOnException(){}};
  const redirect=await worker.fetch(new Request('https://atollingo.com/math-game-zone'),env,ctx);assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'https://atollingo.com/math-game-zone/');
  for(const path of ['/math-game-zone/','/math-game-zone/atoll/main.js']){const response=await worker.fetch(new Request('https://atollingo.com'+path),env,ctx);assert.equal(await response.text(),path);}
+});
+
+test('game subdomain serves the game at its root with working relative assets',async()=>{
+ const env={ASSETS:{fetch:async request=>new Response(new URL(request.url).pathname)}};const ctx={waitUntil(){},passThroughOnException(){}};
+ for(const path of ['/','/atoll/main.js','/atoll/css/fonts.css']){const response=await worker.fetch(new Request('https://math-game-zone.atollingo.com'+path),env,ctx);assert.equal(await response.text(),'/math-game-zone'+path);}
 });
