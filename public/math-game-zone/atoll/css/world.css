@@ -1,0 +1,124 @@
+#ocean {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#stations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.station {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  pointer-events: auto;
+  padding: 0;
+}
+.station .badge {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.station .label {
+  color: #fde68a;
+  border: 1px solid #46dedb77;
+  border-radius: 30px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.station .stamp {
+  position: absolute;
+  background: #fde68a;
+  color: #09443f;
+  border-radius: 50%;
+}
+#joystick {
+  position: fixed;
+  bottom: 28px;
+  left: 25px;
+  width: 100px;
+  height: 100px;
+  border: 1px solid #9effea66;
+  background: #073f5855;
+  border-radius: 50%;
+  touch-action: none;
+}
+#joystick div {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background: #b1ffec88;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  left: 28px;
+  top: 28px;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .station .label {
+    margin-top: 6px;
+  }
+  #joystick {
+    width: 82px;
+    height: 82px;
+    left: 15px;
+    bottom: 18px;
+  }
+  #joystick div {
+    left: 20px;
+    top: 20px;
+  }
+}
+.station:focus-visible .badge {
+  outline: 3px solid #fde68a;
+}
+.station .badge {
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+  background: #082b43d9;
+  border: 1px solid #bdf7ecbb;
+  box-shadow: 0 3px 12px #00334670;
+  animation: none;
+  margin-bottom: 52px;
+}
+.station .label {
+  margin-top: 0;
+  background: #071d36df;
+}
+.station .stamp {
+  top: -9px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+}
+.station {
+  min-width: 95px;
+  min-height: 106px;
+}
+.station:hover .badge {
+  transform: translateY(-2px);
+}
+@media (max-width: 600px) {
+  .station .badge {
+    width: 27px;
+    height: 27px;
+    font-size: 15px;
+    margin-bottom: 45px;
+  }
+  .station {
+    min-height: 92px;
+    min-width: 83px;
+  }
+  .station .stamp {
+    right: 0;
+  }
+}

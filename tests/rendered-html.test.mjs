@@ -9,3 +9,18 @@ for(const path of ['/','/learn','/library','/parent','/teacher','/diagnostic','/
  assert.equal(response.status,200);assert.match(response.headers.get('content-type')||'',/text\/html/);const html=await response.text();assert.doesNotMatch(html,/Internal Server Error|ReferenceError|is not defined/);if(path==='/'){assert.match(html,/My learning/);assert.match(html,/Science Lagoon/);assert.ok(html.includes('https://science.atollingo.com/'));}if(path==='/teacher')assert.match(html,/Teacher|teacher|TEACHER/);if(path==='/about-our-content')assert.match(html,/educator review pending/);
 });
 test('catalog indexes existing resources with unique IDs and valid links',async()=>{const rows=JSON.parse(await readFile(new URL('../src/data/worksheetCatalog.json',import.meta.url),'utf8'));assert.equal(rows.length,4200);assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);for(const row of rows){const url=new URL(row.href);assert.equal(url.hostname,'worksheets.atollingo.com');assert.ok(url.searchParams.has('item'));assert.ok(row.frameworkLevel>=1&&row.frameworkLevel<=7)}});
+
+test('home page links to the deployed maths game zone',async()=>{
+ const response=await worker.fetch(new Request('http://localhost/',{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
+ const html=await response.text();assert.match(html,/Math Lagoon Game Zone/);assert.ok(html.includes('https://atollingo.com/math-game-zone/'));
+ const game=await readFile(new URL('../dist/client/math-game-zone/index.html',import.meta.url),'utf8');assert.match(game,/atoll\/main.js/);
+ await readFile(new URL('../dist/client/math-game-zone/atoll/main.js',import.meta.url));
+ await readFile(new URL('../dist/client/math-game-zone/atoll/fonts/fredoka-600.ttf',import.meta.url));
+});
+
+test('game zone keeps its slash URL and forwards static assets',async()=>{
+ const env={ASSETS:{fetch:async request=>new Response(new URL(request.url).pathname)}};
+ const ctx={waitUntil(){},passThroughOnException(){}};
+ const redirect=await worker.fetch(new Request('https://atollingo.com/math-game-zone'),env,ctx);assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'https://atollingo.com/math-game-zone/');
+ for(const path of ['/math-game-zone/','/math-game-zone/atoll/main.js']){const response=await worker.fetch(new Request('https://atollingo.com'+path),env,ctx);assert.equal(await response.text(),path);}
+});

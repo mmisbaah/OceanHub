@@ -1,0 +1,20 @@
+:root {
+  color: #ecfeff;
+  background: #082c47;
+}
+:root {
+  --font-play: "LagoonFredoka", "Trebuchet MS", sans-serif;
+  --font-read: "LagoonNunito", "Trebuchet MS", sans-serif;
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.5;
+}
+:root {
+  --surface: #0d243b;
+  --surface-raised: #153d51;
+  --accent: #2dd4bf;
+  --text: #ecfeff;
+  --muted: #a9c9d4;
+  --focus: #fde68a;
+  --radius: 14px;
+}

@@ -1,0 +1,328 @@
+button,
+select {
+  font-family: var(--font-read);
+}
+h1,
+h2,
+h3,
+.modal-header,
+.game-prompt,
+.profile span,
+.station .label,
+.home-grade button,
+.group-mission strong,
+.location-label,
+.primary,
+.choice,
+.option,
+.bubble {
+  font-family: var(--font-play);
+  font-weight: 600;
+  letter-spacing: 0.15px;
+}
+.profile span {
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+.profile small {
+  font-family: var(--font-read);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+.wallet {
+  font-size: 18px;
+  gap: 17px;
+}
+.mission {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.home-grade > span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.home-grade button {
+  font-size: 20px;
+}
+.station .label {
+  font-size: 15px;
+  padding: 5px 11px;
+}
+.modal-header {
+  font-size: 23px;
+  line-height: 1.3;
+}
+.modal-header button {
+  font-size: 34px;
+}
+.intro {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.game-prompt {
+  font-size: 30px;
+  line-height: 1.35;
+}
+.primary,
+.option {
+  font-size: 18px;
+}
+.feedback {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.bubble {
+  font-size: 25px;
+}
+.frame strong {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.frame small {
+  font-size: 13px;
+}
+.fragment {
+  font-size: 15px;
+}
+.fragment b {
+  font-family: var(--font-play);
+  font-size: 28px;
+}
+.shop-item {
+  font-size: 16px;
+}
+.shop-item button {
+  font-size: 15px;
+}
+.passport-stamp {
+  font-size: 13px;
+}
+.result h2 {
+  font-size: 30px;
+}
+.result p {
+  font-size: 17px;
+}
+.travel-list small {
+  font-size: 13px;
+}
+.travel-list button {
+  font-size: 19px;
+}
+footer span {
+  font-size: 14px;
+}
+.practice-link {
+  font-size: 16px;
+}
+.mission-settings {
+  font-size: 17px;
+}
+.mission-settings strong {
+  font-size: 15px;
+}
+.change-grade,
+.sail-island,
+.mission-back {
+  font-size: 15px;
+}
+.selected-grade {
+  font-family: var(--font-play);
+  font-size: 20px;
+}
+.island-kicker {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.island-map-heading h2 {
+  font-family: var(--font-play);
+  font-size: 30px;
+  line-height: 1.25;
+}
+.island-map-heading p {
+  font-size: 16px;
+}
+.island-expanded .intro {
+  font-size: 16px;
+}
+.island-map-key {
+  font-size: 13px;
+}
+.mission-area .location-label {
+  font-size: 17px;
+  line-height: 1.2;
+  padding: 8px 12px;
+}
+.mission-area .location-label small {
+  font-family: var(--font-read);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.group-panel-heading h3 {
+  font-family: var(--font-play);
+  font-size: 27px;
+}
+.group-panel-heading p {
+  font-size: 16px;
+}
+.group-mission strong {
+  font-size: 29px;
+}
+.group-mission span {
+  font-size: 13px;
+}
+.group-panel-heading > .option {
+  font-size: 26px;
+}
+.rescue-task .game-prompt {
+  font-size: 24px;
+}
+.beach-label {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+.steering-help {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+#toast {
+  font-size: 16px;
+}
+#dock {
+  font-family: var(--font-play);
+  font-size: 16px;
+  letter-spacing: 0.3px;
+}
+@media (max-width: 600px) {
+  .profile span {
+    font-size: 13px;
+  }
+  .profile small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .profile {
+    gap: 6px;
+  }
+  .wallet {
+    font-size: 16px;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+  .home-grade {
+    gap: 7px;
+  }
+  .home-grade > span {
+    font-size: 11px;
+  }
+  .home-grade button {
+    font-size: 20px;
+  }
+  .mission {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  .station .label {
+    font-size: 13px;
+    padding: 4px 9px;
+  }
+  .modal-header {
+    font-size: 21px;
+  }
+  .intro,
+  .island-expanded .intro {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .game-prompt {
+    font-size: 26px;
+  }
+  .primary,
+  .option {
+    font-size: 17px;
+  }
+  .feedback {
+    font-size: 15px;
+  }
+  .frame strong {
+    font-size: 14px;
+  }
+  .frame small {
+    font-size: 12px;
+  }
+  .fragment {
+    font-size: 14px;
+  }
+  .shop-item {
+    font-size: 15px;
+  }
+  .shop-item button {
+    font-size: 14px;
+  }
+  .result h2 {
+    font-size: 27px;
+  }
+  .result p {
+    font-size: 16px;
+  }
+  .mission-back,
+  .change-grade,
+  .sail-island {
+    font-size: 13px;
+  }
+  .island-expanded .mission-settings strong {
+    font-size: 13px;
+  }
+  .selected-grade {
+    font-size: 18px;
+  }
+  .island-map-heading h2 {
+    font-size: 25px;
+  }
+  .island-map-heading p {
+    font-size: 14px;
+  }
+  .island-kicker {
+    font-size: 11px;
+  }
+  .mission-area .location-label {
+    font-size: 14px;
+    padding: 7px 9px;
+    white-space: normal;
+    min-width: 115px;
+    max-width: 155px;
+  }
+  .mission-area .location-label small {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .group-panel-heading h3 {
+    font-size: 24px;
+  }
+  .group-panel-heading p {
+    font-size: 15px;
+  }
+  .group-mission strong {
+    font-size: 26px;
+  }
+  .group-mission span {
+    font-size: 11px;
+  }
+  .island-map-key {
+    font-size: 11px;
+  }
+  .rescue-task .game-prompt {
+    font-size: 22px;
+  }
+  #dock {
+    font-size: 13px;
+  }
+  #toast {
+    font-size: 14px;
+  }
+  .beach-label {
+    font-size: 11px;
+  }
+}

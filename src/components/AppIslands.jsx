@@ -12,6 +12,7 @@ const illustrations = {
 };
 
 const appTypes = {
+  'Math Lagoon Game Zone': ['learn','games'],
   'Science Lagoon Game Zone': ['games'],
   'Raindrop Adventure': ['games'],
   'Material Mission': ['games'],

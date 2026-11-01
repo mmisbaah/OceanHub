@@ -1,0 +1,44 @@
+/* Sunlit lagoon: sea-glass turquoise, warm sand and deep teal ink. */
+:root {color-scheme:light;--surface:#fff9e9;--surface-raised:#e0f6ef;--accent:#1eb69d;--text:#174c53;--muted:#416b6b;--focus:#b65c14;color:var(--text);background:#a8ece3;}
+body {background:linear-gradient(#a5e9ed,#48c8cc);}
+dialog {background:var(--surface);color:var(--text);border-color:#71c4b6;box-shadow:0 15px 50px #126a7133;}
+dialog::backdrop {background:#286e784f;backdrop-filter:blur(5px);}
+.profile,.wallet,.home-grade,footer,.mission {background:#fff9e9ed;border-color:#8ac9bb;box-shadow:0 4px 15px #177d7b18;color:#174c53;}
+body>header .profile,body>header .wallet {color:#174c53;}
+.profile small,.home-grade>span {color:#326e6b;}
+#home-grade button {background:#e2f6ef;border-color:#84bfb5;color:#20545a;}
+#home-grade button[aria-pressed=true] {background:#ffe18a;border-color:#ac7b24;color:#4f401b;box-shadow:none;}
+body>.mission {color:#103f43;text-shadow:0 1px 3px #e7ffef;}
+footer button,body>footer button {background:#e0f5ef;border-color:#8abeb2;color:#174c53;}
+footer button:hover {background:#c0eade;}
+#joystick {background:#e2fff37a;border-color:#397f81;}
+#joystick div {background:#e7fff2bc;border-color:#4c9290;}
+.primary {background:linear-gradient(120deg,#ffe084,#ffd05e);color:#473b1d;border:1px solid #af8429;box-shadow:0 3px 8px #9c862717;}
+.option,.shop-item,.fragment,.frame,.tile,.route-choice {background:#e4f6ee;border-color:#85bfb1;color:#174c53;}
+.option:hover,.station:hover .label {background:#c6eddf;}
+.intro,.local-guide,.mastery-note,.mission-breadcrumb,.mission-story,.practice-link {color:#416b6b;}
+.modal-header,.mission-playing .modal-header {background:#edf9ec;color:#18585a;border-color:#acd3be;}
+.game-prompt,h1,h2,h3 {color:#174c53;}
+.feedback {color:#795019;}
+.task-workbench,.worked-feedback,.transfer-task,.shopping-product,.shop-shelf,.shopping-receipt,.basket-contents,.money-tray,.player-controls,.mission-brief {background:#f4fae9;color:#174c53;border-color:#8abdad;}
+.task-workbench label,.task-workbench output,.counter-group strong,.shopping-list,.numberline-scale {color:#174c53;}
+.counter-group {border-color:#95c6b5;}.quantity-counter {background:#ffe2a0;color:#4d4121;}
+.fish-collection {background:#d9f5ed;border-color:#7cb9ae;color:#174c53;}
+.mission-stage .mission-story[open] {background:#fff9e9;border-color:#83bdad;}
+.mission-playing .game-prompt {color:#174c53;}
+.math-model text {fill:#174c53;}
+.frame {color:#174c53;}.frame.restored {background:#c9efda;border-color:#3a8b68;}
+.tile.visited {background:#b8e8d7;}.tile.current {outline-color:#9b5b20;}
+#stations .station .label,.mission-area .location-label,.neighborhood-missions .group-mission b,.neighborhood-missions .group-mission span {background:#fff7ddf2;color:#25575a;border-color:#8ebdac;box-shadow:0 2px 7px #24767121;}
+#stations .station .badge,.mission-area .location-number,.neighborhood-missions .group-mission strong {background:#e0f9ed;color:#25575a;border-color:#fff6cd;}
+.island-expanded .mission-settings,.island-expanded .modal-header,.island-expanded .group-panel-heading {color:#174c53;text-shadow:0 1px 4px #f0fff0;}
+.island-expanded .group-panel-heading h3,.island-expanded .mission-settings .selected-grade,.island-expanded .mission-settings strong {color:#174c53;}
+.island-expanded .island-map-heading p {color:#174c53;text-shadow:0 1px 4px #e9ffec;}
+.island-map-key,.neighborhood-quay,.ocean-motion,.village-life-toggle {background:#fff7ddef;color:#25575a;border-color:#89bfae;}
+.location-complete .location-label {color:#256747;}.group-mission.complete strong {background:#c4e9c4;}
+.passport-stamp,.passport-stamp.earned {background:#e5f5e4;color:#285b50;border-color:#9abfa4;}
+#toast {background:#fff7ddf5;color:#174c53;}
+.arena {background:linear-gradient(#b4efea,#6ed7d5,#37bdcb);}
+.bubble {color:#174c53;background:radial-gradient(circle at 30% 20%,#ffffffed,#e5fff699 60%,#a1e5d8aa);border-color:#3b9494;}
+.progress-line {background:#c4dfcf;}.progress-line>div {background:#318774;}
+.mission-area .location-label small {color:#416b6b;}

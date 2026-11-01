@@ -1,0 +1,121 @@
+@media (prefers-reduced-motion: reduce) {
+  .station .badge,
+  #dock {
+    animation: none;
+  }
+  .bubble {
+    animation-duration: 14s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ocean,
+  #stations {
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.island-expanded {
+    animation: none;
+  }
+}
+.math-model {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin: 12px auto;
+}
+.frame .math-model {
+  max-width: 180px;
+}
+.worked-feedback {
+  position: relative;
+  z-index: 8;
+  background: #173c51;
+  border: 2px solid var(--focus);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-top: 16px;
+  color: var(--text);
+}
+.worked-feedback h3 {
+  font-family: var(--font-play);
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+.worked-feedback li {
+  line-height: 1.7;
+  margin-bottom: 7px;
+}
+.hint-button {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.arena.stationary-bubbles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  height: auto;
+  min-height: 180px;
+  padding: 20px;
+}
+.stationary-bubbles .bubble {
+  position: static !important;
+  animation: none !important;
+  width: 100%;
+  min-height: 62px;
+  border-radius: 18px;
+}
+.math-model text {
+  font-family: var(--font-read);
+  font-size: 14px;
+}
+#ocean:focus-visible,
+.game-prompt:focus-visible,
+h2:focus-visible,
+h3:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.group-mission span {
+  white-space: normal;
+}
+button:disabled {
+  cursor: default;
+}
+.beach:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+footer {
+  max-width: 95vw;
+}
+footer button {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .bubble {
+    animation: none !important;
+  }
+}
+@media (max-width: 600px) {
+  footer {
+    left: auto;
+    right: 12px;
+    transform: none;
+    gap: 4px;
+    padding: 5px;
+  }
+  footer button {
+    width: 44px;
+    padding: 8px;
+  }
+}
+.mission-screen-heading{font-family:var(--font-play);font-size:24px;color:#baf4df;margin:5px 0 16px}

@@ -1,0 +1,59 @@
+dialog.mission-playing {width:min(960px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;margin:auto;padding:0;overflow:hidden;box-sizing:border-box;}
+dialog.mission-playing[open] {display:flex;flex-direction:column;}
+.mission-playing .modal-header {position:relative;flex:0 0 auto;padding:8px 14px;gap:10px;font-size:18px;line-height:1.2;}
+.mission-playing .modal-header button {min-width:44px;min-height:44px;}
+dialog.mission-playing #game-content {flex:1;min-height:0;overflow:hidden;padding:8px;}
+.mission-stage {display:flow-root;transform-origin:top left;}
+.mission-stage .mission-back {float:left;margin:0 8px 6px 0;}
+.mission-stage .mission-supports {justify-content:flex-end;gap:6px;margin:0 0 6px;min-height:44px;}
+.mission-stage .mission-story {flex:0 1 auto;min-width:0;font-size:13px;}
+.mission-stage .mission-story[open] {position:absolute;z-index:8;inset:4px 4px auto;background:#143d50;border:1px solid #73b7ae;padding:12px;border-radius:12px;}
+.mission-stage .mission-supports button {font-size:13px;padding:6px 10px;}
+.mission-stage .game-body {clear:both;}
+.mission-stage p,.mission-stage h2,.mission-stage h3 {margin:6px 0;}
+.mission-stage .game-prompt {font-size:clamp(18px,2.5vw,24px);line-height:1.25;margin:6px 0 10px;}
+.mission-stage .intro {font-size:14px;line-height:1.3;margin:4px 0;}
+.mission-stage button {font-size:16px;min-height:44px;padding:7px 10px;}
+.mission-stage .question-support {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;}
+.mission-stage .question-support svg {max-width:65%;max-height:76px;}
+.mission-stage .progress-line {margin:6px 0;}
+.mission-stage .arena {height:clamp(150px,30dvh,260px);}
+.mission-stage .fish-collection {min-height:65px;padding:8px;gap:4px;margin:8px 0;}
+.mission-stage .fish-collection svg {width:32px;height:24px;}
+.mission-stage .task-workbench {gap:6px;padding:8px;}
+.mission-stage .task-workbench label {gap:4px;}
+.mission-stage .task-workbench output {font-size:22px;}
+.mission-stage .counter-group {padding:4px;gap:3px;}
+.mission-stage .quantity-counter {min-width:22px;height:22px;}
+.mission-stage .shopping-list {font-size:14px;margin:4px 0;}
+.mission-stage .shopping-list th,.mission-stage .shopping-list td {padding:4px;}
+.mission-stage .shopping-goods,.mission-stage .shop-shelves {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0;}
+.mission-stage .shopping-product,.mission-stage .shop-shelf,.mission-stage .shopping-receipt {padding:7px;font-size:14px;}
+.mission-stage .shopping-product h3,.mission-stage .shop-shelf h3 {font-size:16px;margin:0;}
+.mission-stage .shopping-product button {font-size:13px;margin:4px 0;padding:5px;}
+.mission-stage .basket-contents,.mission-stage .money-tray {padding:6px;margin:6px 0;min-height:36px;}
+.mission-stage .basket-row {display:inline-flex;margin:2px 8px 2px 0;font-size:14px;}
+.mission-stage .basket-row strong {width:auto;}
+.mission-stage .basket-row span,.mission-stage .shop-shelf span {font-size:18px;}
+.mission-stage .money-denominations {grid-template-columns:repeat(4,1fr);gap:4px;}
+.mission-stage .worked-feedback {margin:0;padding:12px;font-size:15px;}
+.mission-stage:has(.worked-feedback)>:not(.worked-feedback),.mission-stage .game-body:has(.worked-feedback)>:not(.worked-feedback) {display:none;}
+.mission-stage:has(.game-body .worked-feedback)>.game-body {display:block;}
+.mission-stage .worked-feedback svg {max-height:110px;}
+.mission-stage .transfer-task {padding:8px;margin:6px 0;}
+.mission-stage .reef-construction {max-height:none;overflow:visible;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:2px;}
+.mission-stage .reef-tile {min-width:0;min-height:24px;height:24px;padding:0;font-size:16px;}
+.mission-stage .result {padding:10px;}
+.mission-stage .reef-grid {gap:6px;}
+.mission-stage .frame {min-height:72px;padding:6px;}
+.mission-stage .frame strong {font-size:16px;line-height:1.2;}
+.mission-stage .frame svg {max-width:100px;max-height:50px;}
+.mission-stage .frame small {display:none;}
+.mission-stage .fragments {gap:6px;margin-top:8px;}
+.mission-stage .fragment {padding:4px;font-size:14px;line-height:1.2;}
+.mission-stage .fragment span {font-size:20px;}
+.mission-stage .logic-grid {max-width:260px;margin:6px auto;}
+.mission-stage .math-model {max-height:70px;margin:4px auto;}
+.mission-stage .task-workbench svg {width:100%;height:40px;}
+.mission-stage .tile {padding:6px;}
+.mission-stage .beach {height:210px;}

@@ -1,0 +1,298 @@
+#game-content {
+  padding: 24px;
+}
+.game-prompt {
+  font-weight: 750;
+  color: #fff;
+  margin: 12px 0;
+}
+.arena {
+  height: 270px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#075985, #0e7490, #14b8a6);
+  border-radius: 18px;
+}
+.bubble {
+  position: absolute;
+  bottom: -65px;
+  width: 58px;
+  height: 58px;
+  border: 2px solid #c9fffbbb;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 20%,
+    #ffffffb0,
+    #75e7ef33 45%,
+    #0ba8cd50
+  );
+  font-weight: 800;
+  animation: rise 8s linear forwards;
+}
+.bubble:before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  background: #fff9;
+  border-radius: 50%;
+  height: 7px;
+  width: 14px;
+}
+.progress-line {
+  height: 5px;
+  border-radius: 10px;
+  background: #25445a;
+  margin: 18px 0;
+}
+.progress-line div {
+  height: 100%;
+  background: #2dd4bf;
+  border-radius: 10px;
+}
+.reef-grid,
+.fragments,
+.shop-grid,
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.frame {
+  min-height: 108px;
+  text-align: center;
+  border: 2px dashed #b3c3d377;
+  color: #cbd5e1;
+}
+.frame strong {
+  display: block;
+}
+.frame .reef-icon {
+  font-size: 35px;
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.frame.restored {
+  border-style: solid;
+  border-color: #2dd4bf;
+  background: #115e59;
+}
+.frame.restored .reef-icon {
+  filter: none;
+  opacity: 1;
+}
+.fragments {
+  margin-top: 20px;
+}
+.fragment {
+  line-height: 1.6;
+  padding: 12px 5px;
+  touch-action: none;
+}
+.fragment span {
+  font-size: 30px;
+  display: block;
+}
+.fragment.selected {
+  outline: 3px solid #fcd34d;
+}
+.fragment:disabled {
+  opacity: 0.35;
+}
+.shop-item {
+  text-align: center;
+}
+.shop-item > span {
+  font-size: 32px;
+  display: block;
+  margin: 7px;
+}
+.shop-item button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+}
+.passport-grid {
+  margin-top: 18px;
+  grid-template-columns: repeat(5, 1fr);
+}
+.passport-stamp {
+  text-align: center;
+  background: #173b50;
+  border: 1px dashed #739998;
+  padding: 12px 5px;
+  border-radius: 12px;
+  opacity: 0.45;
+}
+.passport-stamp.earned {
+  opacity: 1;
+  border: 1px solid #fcd34d;
+  color: #fde68a;
+}
+.passport-stamp span {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 7px;
+}
+.logic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  width: 250px;
+  margin: 15px auto;
+}
+.tile {
+  padding: 12px;
+  text-align: center;
+  font-size: 21px;
+  opacity: 0.5;
+}
+.tile.visited {
+  background: #0d9488;
+  opacity: 1;
+}
+.tile.current {
+  outline: 2px solid #fde68a;
+  opacity: 1;
+}
+.beach {
+  height: 290px;
+  background: linear-gradient(#38bdf8 0 20%, #67e8f9 20% 30%, #e9d39a 30%);
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  touch-action: none;
+}
+.hatchling {
+  position: absolute;
+  font-size: 30px;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.12s,
+    top 0.12s;
+}
+.obstacle {
+  position: absolute;
+  font-size: 25px;
+  transform: translate(-50%, -50%);
+}
+.beach-label {
+  position: absolute;
+  top: 8px;
+  width: 100%;
+  text-align: center;
+  color: #083344;
+  font-weight: 800;
+}
+.turtle-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.turtle-controls button {
+  min-width: 65px;
+  font-size: 22px;
+}
+.result {
+  text-align: center;
+  padding: 15px;
+}
+.result .big {
+  font-size: 65px;
+}
+.result h2 {
+  color: #99f6e4;
+}
+.result p {
+  color: #a9c9d4;
+  line-height: 1.8;
+}
+.travel-list {
+  display: grid;
+  gap: 10px;
+}
+.travel-list button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+}
+.travel-list b {
+  font-size: 26px;
+}
+.travel-list small {
+  display: block;
+  color: #94bfc6;
+  margin-top: 5px;
+}
+@keyframes rise {
+  to {
+    bottom: 110%;
+  }
+}
+@keyframes pulse {
+  50% {
+    box-shadow:
+      0 0 0 10px #ffffff08,
+      0 0 25px #5eead433;
+  }
+}
+@media (max-width: 600px) {
+  #game-content {
+    padding: 18px;
+  }
+  .arena {
+    height: 250px;
+  }
+  .passport-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .reef-grid {
+    gap: 6px;
+  }
+  .frame {
+    padding: 10px 4px;
+  }
+  .shop-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.bubble:focus-visible {
+  animation-play-state: paused;
+}
+.market-scene {
+  text-align: center;
+  font-size: 40px;
+  margin: 20px;
+}
+@media (max-width: 400px) {
+  .reef-grid {
+    grid-template-columns: 1fr;
+  }
+  .frame {
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .frame strong {
+    flex: 1;
+  }
+  .frame .reef-icon {
+    font-size: 26px;
+  }
+  .frame small {
+    font-size: 9px;
+  }
+}
+@keyframes island-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

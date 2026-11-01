@@ -1,0 +1,300 @@
+.mission-settings {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.mission-settings label {
+  font-size: 13px;
+  color: #99f6e4;
+}
+.mission-settings select {
+  background: #153d51;
+  color: #ecfeff;
+  border: 1px solid #378181;
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+}
+.mission-settings strong {
+  margin-left: auto;
+  color: #fde68a;
+}
+.selected-grade {
+  font-weight: 700;
+  color: #99f6e4;
+}
+.change-grade {
+  font-size: 10px;
+  padding: 7px 10px;
+}
+dialog.island-expanded {
+  width: min(880px, 96vw);
+  max-height: 94dvh;
+  background: #0a3046;
+  animation: island-reveal 0.35s ease-out;
+}
+.island-expanded #game-content {
+  padding: 18px 22px 24px;
+}
+.island-expanded .modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #0c2b41f5;
+  backdrop-filter: blur(12px);
+}
+.island-expanded .intro {
+  margin-bottom: 12px;
+}
+.island-expanded .mission-settings {
+  gap: 10px;
+}
+.sail-island {
+  font-size: 10px;
+  padding: 7px 10px;
+}
+.island-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 10px 18px;
+}
+.island-kicker {
+  color: #65e5ce;
+}
+.island-map-heading h2 {
+  margin: 6px 0;
+  color: #e5fff6;
+}
+.island-map-heading p {
+  color: #a1c5ce;
+  margin: 0;
+}
+.island-compass {
+  text-align: center;
+  color: #e9d7a0;
+  font-size: 23px;
+  line-height: 1.2;
+  padding: 8px;
+}
+.mission-island {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600/920;
+  max-width: 650px;
+  margin: auto;
+  border-radius: 80px 80px 35px 35px;
+  overflow: hidden;
+  border: 1px solid #82ead75c;
+  isolation: isolate;
+}
+.island-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.location-number {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--island-accent), #0b4a5a);
+  border: 2px solid #fff4cf;
+  border-radius: 50% 50% 50% 9px;
+  transform: rotate(-45deg);
+  color: transparent;
+  box-shadow: 0 5px 13px #173b3e77;
+  font-weight: 800;
+  font-size: 17px;
+}
+.mission-location .location-number {
+  transform: none;
+  border-radius: 50%;
+  color: #fff7d8;
+}
+.location-label {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid #78c7bb80;
+  background: #082f3ce8;
+  color: #fff0c8;
+  padding: 4px 7px;
+  border-radius: 15px;
+  margin-top: 4px;
+  box-shadow: 0 3px 8px #15494244;
+}
+.mission-location:hover .location-number {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #164d6177;
+}
+.location-complete .location-number {
+  background: #16764e;
+  border-color: #d3f5a5;
+}
+.location-complete .location-label {
+  color: #d8fac2;
+}
+.island-map-key {
+  position: absolute;
+  bottom: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #effff5;
+  white-space: nowrap;
+  background: #083349ba;
+  border-radius: 20px;
+  padding: 7px 12px;
+}
+.mission-location:focus-visible .location-number {
+  outline: 3px solid #fde68a;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  dialog.island-expanded {
+    width: 97vw;
+    max-height: 96dvh;
+    border-radius: 20px;
+  }
+  .island-expanded #game-content {
+    padding: 13px 8px 15px;
+  }
+  .island-expanded .modal-header {
+    padding: 15px;
+  }
+  .island-expanded .mission-settings {
+    padding: 0 8px;
+  }
+  .island-expanded .intro {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  .island-map-heading {
+    padding: 12px 12px 15px;
+  }
+  .mission-island {
+    border-radius: 45px 45px 22px 22px;
+  }
+  .location-number {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+  .location-label {
+    font-size: 7px;
+    padding: 3px 5px;
+    margin-top: 3px;
+  }
+  .island-map-key {
+    bottom: 9px;
+  }
+  .sail-island {
+    font-size: 9px;
+  }
+}
+.island-expanded .sail-island {
+  display: block;
+  margin: 14px auto 0;
+}
+.natural-island {
+  border-radius: 32px;
+  background: #0e7c94;
+}
+.detailed-island {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mission-area .location-number {
+  width: 39px;
+  height: 39px;
+  font-size: 20px;
+  background: #0a3543d9;
+  border-color: #fff2ce;
+}
+.mission-area .location-label {
+  background: #082f3ce6;
+}
+.mission-area .location-label small {
+  display: block;
+  font-weight: 400;
+  color: #b9d8cc;
+  margin-top: 4px;
+}
+.area-active .location-number {
+  box-shadow: 0 0 0 7px #fcd34d44;
+  border-color: #fcd34d;
+}
+.island-group-panel {
+  padding: 18px;
+  background: #0b2f43;
+  border: 1px solid #67d8c666;
+  border-radius: 18px;
+  margin: 0 0 16px;
+}
+.group-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.group-panel-heading h3 {
+  color: #e5fff6;
+  margin: 6px 0;
+}
+.group-panel-heading p {
+  color: #aaccc6;
+  margin: 0 0 16px;
+}
+.group-panel-heading > .option {
+  padding: 5px 10px;
+}
+.group-missions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.group-mission {
+  background: #174556;
+  border: 1px solid #48828c;
+  border-radius: 14px;
+  padding: 12px 4px;
+  color: #ecfeff;
+}
+.group-mission strong {
+  display: block;
+}
+.group-mission span {
+  display: block;
+  margin-top: 6px;
+  color: #fde68a;
+}
+.group-mission.complete {
+  background: #17664e;
+  border-color: #7de4ad;
+}
+.group-mission:hover {
+  border-color: #fde68a;
+}
+@media (max-width: 600px) {
+  .mission-area .location-number {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+  .island-group-panel {
+    padding: 13px;
+  }
+  .group-missions {
+    gap: 5px;
+  }
+  .group-mission {
+    padding: 10px 3px;
+  }
+  .natural-island {
+    border-radius: 22px;
+  }
+}

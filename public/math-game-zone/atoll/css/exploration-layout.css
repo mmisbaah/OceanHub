@@ -1,0 +1,46 @@
+/* Exploration is a full game screen, rather than a framed, scrolling card. */
+dialog.island-expanded,dialog.mission-playing {width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;}
+dialog.island-expanded[open] {display:flex;flex-direction:column;}
+.island-expanded .modal-header {position:relative;flex:none;padding:8px 12px;font-size:20px;line-height:1.2;min-height:60px;border:0;}
+.island-expanded .modal-header button {min-width:44px;min-height:44px;}
+.island-expanded #game-content {flex:1;min-height:0;container-type:size;overflow:hidden;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.island-expanded .mission-settings {flex:none;width:100%;max-width:900px;margin:0;padding:0;gap:8px;font-size:15px;min-height:44px;}
+.island-expanded .mission-settings .selected-grade {font-size:16px;}
+.island-expanded .mission-settings button {font-size:14px;min-height:44px;padding:6px 12px;}
+.island-expanded .mission-settings strong {font-size:15px;}
+.island-expanded .island-map-heading {flex:none;padding:0;height:24px;}
+.island-expanded .island-map-heading h2,.island-expanded .island-kicker,.island-expanded .island-compass {display:none;}
+.island-expanded .island-map-heading p {font-size:14px;line-height:1.2;}
+.island-expanded .mission-island {flex:none;height:calc(100cqh - 132px);width:min(100%,calc((100cqh - 132px)*600/920));max-width:none;margin:0;border:0;border-radius:0;}
+.island-expanded .mission-area .location-label {font-size:13px;padding:4px 7px;}
+.island-expanded .mission-area .location-label small {font-size:11px;margin-top:2px;}
+.island-expanded .mission-area .location-number {width:32px;height:32px;font-size:18px;}
+.island-expanded .island-map-key {font-size:11px;padding:4px 8px;}
+.island-expanded .sail-island,.island-expanded #open-shop {flex:none;min-height:44px;font-size:14px;padding:6px 12px;margin:0;}
+.island-expanded #open-shop {position:absolute;right:8px;bottom:8px;z-index:3;}
+.island-expanded .island-group-panel {flex:1;min-height:0;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.island-expanded .group-panel-heading {flex:none;width:100%;max-width:900px;align-items:center;gap:8px;min-height:48px;}
+.island-expanded .group-panel-heading h3 {font-size:19px;line-height:1.2;margin:0;}
+.island-expanded .group-panel-heading p {display:none;}
+.island-expanded .group-panel-heading button {font-size:24px;min-width:44px;min-height:44px;}
+.island-expanded .neighborhood-map {flex:none;width:min(100%,calc(100cqh - 160px));height:min(calc(100cqw - 16px),calc(100cqh - 160px));aspect-ratio:1;min-height:0;border:0;border-radius:0;}
+.island-expanded:has(.island-group-panel:not([hidden])) .mission-settings {display:none;}
+@media(min-width:700px){.island-expanded .mission-location .location-label {font-size:14px;}}
+.exploration-ocean {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.island-expanded .modal-header,.island-expanded #game-content {position:relative;z-index:1;background:transparent;}
+dialog.island-expanded {background:#168eaa;animation:none;}
+.island-expanded .natural-island {background:transparent;}
+.ocean-motion {position:absolute;bottom:8px;left:8px;z-index:3;min-height:44px;font-size:12px;padding:6px 8px;background:#0a3847db;}
+.island-expanded .mission-settings,.island-expanded .modal-header {text-shadow:0 1px 4px #063548;}
+.island-expanded .island-map-heading p {color:#e1fff7;text-shadow:0 1px 4px #063548;}
+.island-expanded:has(.island-group-panel:not([hidden])) #game-content {position:static;}
+.island-expanded .island-group-panel:not([hidden]) {position:absolute;inset:0;display:block;pointer-events:none;}
+.island-expanded .island-group-panel .group-panel-heading {position:absolute;top:64px;left:12px;width:calc(100% - 24px);max-width:none;z-index:4;pointer-events:auto;text-shadow:0 1px 4px #063548;}
+.island-expanded .island-group-panel .neighborhood-map {position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;pointer-events:auto;background:transparent;}
+.island-expanded .island-group-panel .neighborhood-quay {top:auto;bottom:62px;left:12px;}
+.island-expanded .island-group-panel .village-life-toggle {top:auto;bottom:8px;right:8px;}
+.island-expanded:has(.island-group-panel:not([hidden])) .modal-header {z-index:5;pointer-events:none;}
+.island-expanded:has(.island-group-panel:not([hidden])) .modal-header button {pointer-events:auto;}
+.island-expanded:has(.island-group-panel:not([hidden])) .sail-island {position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;}
+.island-expanded:has(.island-group-panel:not([hidden])) .village-life-toggle {font-size:11px;max-width:100px;}
+.island-expanded:has(.island-group-panel:not([hidden])) .sail-island {font-size:12px;padding:6px 8px;}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#082b42" />
+    <title>Math Lagoon · Dhoni Adventures</title>
+    <link rel="stylesheet" href="atoll/style.css" />
+  </head>
+  <body>
+    <canvas
+      id="ocean"
+      aria-label="Interactive Maldivian atoll. Use WASD or arrow keys to steer, or choose an island to explore. Use the map to sail to a harbor."
+    ></canvas>
+    <header>
+      <button id="passport" class="profile" aria-label="Open passport">
+        🏝️ <span>MATH LAGOON<small>DHONI ADVENTURES</small></span>
+      </button>
+      <div class="wallet">
+        <span>🐚 <b id="shells">0</b></span
+        ><span>⭐ <b id="stars">0</b></span>
+      </div>
+    </header>
+    <div class="mission" role="status" aria-live="polite">
+      <span class="dot"></span
+      ><span id="goal">Choose an island. Your adventure starts here.</span>
+    </div>
+    <div
+      class="home-grade"
+      id="home-grade"
+      role="group"
+      aria-label="Learning grade"
+    >
+      <span>GRADE</span
+      ><button
+        type="button"
+        data-grade="1"
+        aria-label="Grade 1"
+        aria-pressed="false"
+      >
+        1</button
+      ><button
+        type="button"
+        data-grade="2"
+        aria-label="Grade 2"
+        aria-pressed="false"
+      >
+        2</button
+      ><button
+        type="button"
+        data-grade="3"
+        aria-label="Grade 3"
+        aria-pressed="false"
+      >
+        3</button
+      ><button
+        type="button"
+        data-grade="4"
+        aria-label="Grade 4"
+        aria-pressed="false"
+      >
+        4</button
+      ><button
+        type="button"
+        data-grade="5"
+        aria-label="Grade 5"
+        aria-pressed="false"
+      >
+        5
+      </button>
+    </div>
+    <main id="stations" aria-label="Island destinations"></main>
+    <div id="dock-area"><button id="dock" hidden></button></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="joystick" role="group" aria-label="Touch steering joystick">
+      <div></div>
+    </div>
+    <div class="steering-help">
+      WASD / ARROWS TO STEER · SPACE TO DOCK<br />TAP AN ISLAND TO EXPLORE · USE MAP TO SAIL
+    </div>
+    <footer>
+      <button id="assist" aria-pressed="false">
+        🐢 <span>Calm mode</span>
+      </button>
+      <button id="sound" aria-pressed="false">🔇 <span>Sound</span></button
+      ><button id="boost">⚡ <span>Boost</span></button
+      ><button id="travel">🧭 <span>Map</span></button>
+    </footer>
+    <dialog id="overlay" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <span id="modal-title"></span
+        ><button id="close" aria-label="Return to lagoon">×</button>
+      </div>
+      <div id="game-content"></div>
+    </dialog>
+    <script type="module" src="atoll/main.js"></script>
+  </body>
+</html>

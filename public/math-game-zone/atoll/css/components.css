@@ -1,0 +1,64 @@
+dialog {
+  padding: 0;
+  background: #0d243b;
+  color: #ecfeff;
+  border: 1px solid #2dd4bf;
+  border-radius: 26px;
+  width: min(640px, 94vw);
+  max-height: 88dvh;
+  box-shadow: 0 25px 90px #00162899;
+}
+dialog::backdrop {
+  background: #031425b8;
+  backdrop-filter: blur(10px);
+}
+.intro {
+  color: #a9c9d4;
+  margin: 0 0 18px;
+}
+.primary,
+.option,
+.shop-item,
+.fragment,
+.frame,
+.tile {
+  border: 1px solid #378181;
+  background: #153d51;
+  color: #d9fffa;
+  border-radius: 14px;
+  padding: 14px;
+}
+.primary {
+  background: linear-gradient(120deg, #2dd4bf, #10b981);
+  color: #042f2e;
+  border: 0;
+  font-weight: 800;
+}
+.primary:disabled {
+  opacity: 0.5;
+}
+.feedback {
+  min-height: 32px;
+  color: #fde68a;
+  margin-top: 16px;
+}
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.option:hover {
+  background: #0f766e;
+}
+.practice-link {
+  color: #99f6e4;
+}
+.result .option {
+  margin: 10px 4px;
+}
+.rescue-task .options {
+  margin-bottom: 14px;
+}
+.rescue-task .option {
+  padding: 10px;
+}
