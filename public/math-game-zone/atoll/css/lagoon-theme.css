@@ -17,7 +17,7 @@ footer button:hover {background:#c0eade;}
 .option,.shop-item,.fragment,.frame,.tile,.route-choice {background:#e4f6ee;border-color:#85bfb1;color:#174c53;}
 .option:hover,.station:hover .label {background:#c6eddf;}
 .intro,.local-guide,.mastery-note,.mission-breadcrumb,.mission-story,.practice-link {color:#416b6b;}
-.modal-header,.mission-playing .modal-header {background:#edf9ec;color:#18585a;border-color:#acd3be;}
+.modal-header,dialog.mission-playing .modal-header {background:#edf9ec;color:#18585a;border-color:#acd3be;}
 .game-prompt,h1,h2,h3 {color:#174c53;}
 .feedback {color:#795019;}
 .task-workbench,.worked-feedback,.transfer-task,.shopping-product,.shop-shelf,.shopping-receipt,.basket-contents,.money-tray,.player-controls,.mission-brief {background:#f4fae9;color:#174c53;border-color:#8abdad;}
@@ -42,3 +42,8 @@ footer button:hover {background:#c0eade;}
 .bubble {color:#174c53;background:radial-gradient(circle at 30% 20%,#ffffffed,#e5fff699 60%,#a1e5d8aa);border-color:#3b9494;}
 .progress-line {background:#c4dfcf;}.progress-line>div {background:#318774;}
 .mission-area .location-label small {color:#416b6b;}
+.return-atollingo {display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:44px;padding:6px 10px;border:1px solid #85bfb1;border-radius:12px;background:#fff7dd;color:#174c53;font:600 13px var(--font-play);text-decoration:none;white-space:nowrap;pointer-events:auto;}
+.return-atollingo:hover {background:#ffe69c;}
+.return-atollingo:focus-visible {outline:3px solid var(--focus);outline-offset:2px;}
+.modal-header #modal-title {flex:1;min-width:0;}
+@media(max-width:600px){body>header{gap:5px;}body>header .profile{padding:6px;font-size:18px;gap:3px;}body>header .profile span{font-size:12px;}body>header .wallet{font-size:14px;gap:5px;padding:8px;}body>header .return-atollingo{padding:6px 8px;font-size:12px;}.modal-header .return-atollingo{font-size:12px;padding:6px 8px;}.mission-playing .modal-header,.island-expanded .modal-header{gap:6px;font-size:16px;}}
