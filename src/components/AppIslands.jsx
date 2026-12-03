@@ -10,16 +10,6 @@ const illustrations = {
   'Robot Rescue': 'robot', 'Code Quest': 'codequest', Colorwood: 'colorwood',
   Bloomora: 'bloomora',
 };
-const studioIcons = {
-  'Science Lagoon':'science-lagoon', MathLagoon:'mathlagoon', 'Math Explorer':'math-explorer',
-  'Math Lagoon Game Zone':'math-game-zone', OceanLearn:'english', OceanArabic:'arabic',
-  'Solar System Scavenger Hunt':'solar-system', 'Island Habitat Rescue':'habitat-rescue',
-  'Raindrop Adventure':'raindrop-adventure', 'Robot Rescue':'robot-rescue',
-};
-const subjectArt = {mathematics:'maths',science:'science',english:'english',arabic:'arabic'};
-function StudioPicture({folder,name,size}) {
-  return <picture><source type="image/webp" srcSet={`/assets/studio/${folder}/${name}-128.webp 128w, /assets/studio/${folder}/${name}-256.webp 256w`} sizes={`${size}px`}/><img src={`/assets/studio/${folder}/${name}-256.png`} alt="" width={size} height={size} decoding="async"/></picture>;
-}
 
 const appTypes = {
   'Math Lagoon Game Zone': ['learn','games'],
@@ -56,11 +46,11 @@ export default function AppIslands() {
     </div>
     <div id="island-subjects" className="island-subjects">
       {groups.map(group => <section className={`subject-island island-${group.id}`} key={group.id} aria-labelledby={`apps-${group.id}`}>
-        <h2 id={`apps-${group.id}`} style={{display:'flex',alignItems:'center',gap:8}}>{subjectArt[group.id] && <StudioPicture folder="islands" name={subjectArt[group.id]} size={40}/>} {group.title}</h2>
+        <h2 id={`apps-${group.id}`}>{group.title}</h2>
         <div className="island-apps">
           {group.apps.map(([name,description,href,icon]) => <a className="island-app" href={href} key={name}>
             <div className="island-app-picture">
-              {studioIcons[name] ? <StudioPicture folder="icons" name={studioIcons[name]} size={88}/> : illustrations[name] ? <img src={`/assets/apps/${illustrations[name]}.png`} alt="" width="88" height="88" decoding="async"/> : <strong style={{fontSize:48}} aria-hidden="true">{icon}</strong>}
+              {illustrations[name] ? <img src={`/assets/apps/${illustrations[name]}.png`} alt="" width="88" height="88" decoding="async"/> : <strong style={{fontSize:48}} aria-hidden="true">{icon}</strong>}
             </div>
             <div className="island-app-copy"><h3>{name}</h3><p>{description}</p><small className="app-domain">{new URL(href).hostname}</small><span className="island-open">{type==='games'?'Play now':type==='worksheets'?'Open worksheets':'Open app'} <span aria-hidden="true">→</span></span></div>
           </a>)}

@@ -37,17 +37,3 @@ export function recordExternalCompletion(appName,activity,studentId){const f=get
 export function readActivityDraft(key,mode,total){const d=readLocal(key,null);return d&&Number.isInteger(d.step)&&d.step>=0&&d.step<=6&&Array.isArray(d.answers)&&d.answers.length<=total&&d.answers.every(a=>typeof a==='boolean')&&typeof d.id==='string'&&((d.step>=5&&d.answers.length===total)||(d.step<5&&d.answers.length<total))?d:{step:mode==='lesson'?0:4,answers:[],id:crypto.randomUUID(),saved:false}}
 
 export function skillHref(id){return mathSkillResources[id]?.href||`/learn?skill=${encodeURIComponent(id)}`}
-export function recordStudioCompletion(activity,score,total,studentId){
- const totals={solids:3,fractions:2,plant:2,reef:2,space:2,habitat:3,water:3,robot:1};
- if(!Object.hasOwn(totals,activity)||total!==totals[activity]||!Number.isInteger(score)||score<0||score>total)throw Error('Invalid discovery result.');
- const f=getFamily();if(f.activeId!==studentId||!f.profiles.some(p=>p.studentId===studentId))throw Error('Reconnect the current learner.');
- const p=f.progress[studentId]||emptyProgress(),id=`studio:${activity}`;
- // One reward per activity, with better attempts upgrading rather than adding duplicates.
- const old=p.activities.find(a=>a.id===id),stars=Math.round(score/total*3);
- if(old && old.starsEarned>=stars)return p;
- p.stars+=stars-(old?.starsEarned||0);
- const result={id,skillId:'UNMAPPED',appName:'Discovery Studio',score:Math.round(score/total*100),starsEarned:stars,at:new Date().toISOString(),seconds:0};
- p.activities=[...p.activities.filter(a=>a.id!==id),result].slice(-2000);
- if(stars>0&&!p.badges.some(b=>b.id===id))p.badges.push({id,title:`${activity} discovery`,at:result.at});
- f.progress[studentId]=p;saveFamily(f);return p;
-}
