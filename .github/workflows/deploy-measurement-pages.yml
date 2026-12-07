@@ -1,0 +1,119 @@
+name: Deploy measurement.atollingo.com (temporary setup)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: measurement-atollingo-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROJECT: measurement
+      DOMAIN: measurement.atollingo.com
+      ZONE: atollingo.com
+      PAGES_HOST: measurement.pages.dev
+
+    steps:
+      - name: 1. Probe token permissions
+        run: |
+          set -uo pipefail
+          probe () {
+            label="$1"; shift
+            code=$(curl -sS -o /tmp/probe.json -w "%{http_code}" -H "Authorization: Bearer $CF_API_TOKEN" "$@")
+            summary=$(jq -c '{success, errors: [.errors[]? | {code, message}]}' /tmp/probe.json 2>/dev/null || head -c 300 /tmp/probe.json)
+            printf '%-46s HTTP %s  %s\n' "$label" "$code" "$summary"
+          }
+          probe "user/tokens/verify"            "https://api.cloudflare.com/client/v4/user/tokens/verify"
+          probe "accounts (Account:Read)"        "https://api.cloudflare.com/client/v4/accounts"
+          probe "pages/projects (Pages:Read)"    "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects"
+          probe "zones?name=atollingo (Zone:Read)" "https://api.cloudflare.com/client/v4/zones?name=$ZONE"
+
+      - name: 2. Checkout the game
+        uses: actions/checkout@v6
+        with:
+          repository: mmisbaah/measurement-master
+          path: game
+
+      - name: 3. Show files to deploy
+        run: |
+          set -euo pipefail
+          find game -type f -not -path '*/.git/*' -printf '%8s  %P\n' | sort -k2
+
+      - name: 4. Create Pages project (idempotent)
+        run: |
+          set -uo pipefail
+          echo "--- POST create ---"
+          curl -sS -X POST -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects" \
+            -d "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}" | jq .
+          echo "--- GET confirm ---"
+          curl -sS -H "Authorization: Bearer $CF_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PROJECT" \
+            | jq -e '{name: .result.name, id: .result.id, subdomain: .result.subdomain, errors}'
+
+      - name: 5. Deploy assets with wrangler
+        run: |
+          set -euo pipefail
+          npm install -g wrangler --silent
+          wrangler --version
+          mkdir -p dist
+          rsync -a --exclude='.git' game/ dist/
+          cd dist
+          wrangler pages deploy . --project-name="$PROJECT" --branch=main --commit-dirty=true
+
+      - name: 6. Create DNS CNAME (idempotent)
+        run: |
+          set -euo pipefail
+          zone=$(curl -sS -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$ZONE" | jq -r '.result[0].id // empty')
+          if [ -z "$zone" ]; then echo "zone $ZONE not found or not readable"; exit 1; fi
+          echo "zone id = $zone"
+          n=$(curl -sS -H "Authorization: Bearer $CF_API_TOKEN" \
+                "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$DOMAIN" | jq '.result | length')
+          if [ "$n" = "0" ]; then
+            echo "creating CNAME"
+            curl -sS -X POST -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
+              "https://api.cloudflare.com/client/v4/zones/$zone/dns_records" \
+              -d "{\"type\":\"CNAME\",\"name\":\"measurement\",\"content\":\"$PAGES_HOST\",\"proxied\":true,\"ttl\":1}" | jq .
+          else
+            echo "record already present:"
+            curl -sS -H "Authorization: Bearer $CF_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/zones/$zone/dns_records?name=$DOMAIN" \
+              | jq '.result[] | {type, name, content, proxied}'
+          fi
+
+      - name: 7. Attach custom domain to Pages (idempotent)
+        run: |
+          set -uo pipefail
+          echo "--- POST domain ---"
+          curl -sS -X POST -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
+            -d "{\"name\":\"$DOMAIN\"}" | jq .
+          echo "--- GET domains ---"
+          curl -sS -H "Authorization: Bearer $CF_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/pages/projects/$PROJECT/domains" \
+            | jq '.result[] | {name, status, validation: .validation_data.status, verification: .verification_data.status}'
+
+      - name: 8. Verify end to end
+        run: |
+          set -uo pipefail
+          echo "== DNS =="
+          getent hosts "$DOMAIN" || echo "(not resolvable yet)"
+          echo "== https://$PAGES_HOST/ =="
+          curl -sS -o /tmp/a.html -w 'HTTP %{http_code}  %{size_download} bytes\n' "https://$PAGES_HOST/" || true
+          head -c 120 /tmp/a.html; echo
+          echo "== https://$DOMAIN/ =="
+          curl -sS -o /tmp/b.html -w 'HTTP %{http_code}  %{size_download} bytes\n' "https://$DOMAIN/" || true
+          head -c 120 /tmp/b.html; echo
+          echo "== assets =="
+          for p in css/base.css js/boot.js; do
+            curl -sS -o /dev/null -w "$p -> HTTP %{http_code}  %{content_type}\n" "https://$PAGES_HOST/$p" || true
+          done
