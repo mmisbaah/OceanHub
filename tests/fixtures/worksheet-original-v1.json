@@ -1,0 +1,1846 @@
+[
+  {
+    "id": "online-g1-numbers",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "Mathematics",
+    "title": "Number practice",
+    "format": "Number answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "7 + 5",
+        "answer": "12",
+        "explanation": "Join 7 and 5 to make 12."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "16 − 9",
+        "answer": "7",
+        "explanation": "Count back 9 from 16."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "8 + 6",
+        "answer": "14",
+        "explanation": "Make ten: 8 + 2 + 4 = 14."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-numbers"
+  },
+  {
+    "id": "online-g1-problems",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "Mathematics",
+    "title": "Island word problems",
+    "format": "Word problems",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "A dhoni carries 6 baskets. Add 3 baskets. How many baskets now?",
+        "answer": "9",
+        "explanation": "6 + 3 = 9 baskets."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "There are 12 shells. Give away 4. How many remain?",
+        "answer": "8",
+        "explanation": "12 − 4 = 8 shells."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "Two children collect 5 stones each. How many altogether?",
+        "answer": "10",
+        "explanation": "5 + 5 = 10 stones."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-problems"
+  },
+  {
+    "id": "online-g1-gaps",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "English",
+    "title": "Complete the sentence",
+    "format": "Fill the gaps",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "A fish can ___.",
+        "answer": "swim",
+        "explanation": "Swim describes how a fish moves."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "I ___ a red bag.",
+        "answer": "have",
+        "explanation": "We say “I have”."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "The crab is ___ the rock. Use “on” or “and”.",
+        "answer": "on",
+        "explanation": "On tells us where the crab is."
+      }
+    ],
+    "passage": null,
+    "wordBank": [
+      "swim",
+      "have",
+      "on"
+    ],
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-gaps"
+  },
+  {
+    "id": "online-g1-vocabulary",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "English",
+    "title": "Word connections",
+    "format": "Matching",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "match",
+        "prompt": "Which word means very large?",
+        "answer": "big",
+        "options": [
+          "big",
+          "tiny",
+          "cold"
+        ],
+        "explanation": "Big means large."
+      },
+      {
+        "id": "q2",
+        "type": "match",
+        "prompt": "Which word is the opposite of hot?",
+        "answer": "cold",
+        "options": [
+          "wet",
+          "cold",
+          "tall"
+        ],
+        "explanation": "Hot and cold are opposites."
+      },
+      {
+        "id": "q3",
+        "type": "match",
+        "prompt": "Which word names an animal?",
+        "answer": "turtle",
+        "options": [
+          "chair",
+          "turtle",
+          "pencil"
+        ],
+        "explanation": "A turtle is an animal."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-vocabulary"
+  },
+  {
+    "id": "online-g1-order",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "English",
+    "title": "Build clear sentences",
+    "format": "Sentence ordering",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "The",
+          "fish",
+          "can",
+          "swim."
+        ],
+        "options": [
+          "swim.",
+          "can",
+          "fish",
+          "The"
+        ],
+        "explanation": "The fish can swim."
+      },
+      {
+        "id": "q2",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "I",
+          "see",
+          "a",
+          "crab."
+        ],
+        "options": [
+          "crab.",
+          "a",
+          "see",
+          "I"
+        ],
+        "explanation": "I see a crab."
+      },
+      {
+        "id": "q3",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "My",
+          "bag",
+          "is",
+          "blue."
+        ],
+        "options": [
+          "blue.",
+          "is",
+          "bag",
+          "My"
+        ],
+        "explanation": "My bag is blue."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-order"
+  },
+  {
+    "id": "online-g1-reading",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "English",
+    "title": "Read and discover",
+    "format": "Reading comprehension",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "What colour is the crab?",
+        "answer": "red",
+        "options": [
+          "red",
+          "blue",
+          "green"
+        ],
+        "explanation": "The first sentence says the crab is red."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "What does the crab find?",
+        "answer": "a shell",
+        "options": [
+          "a leaf",
+          "a shell",
+          "a bag"
+        ],
+        "explanation": "The second sentence tells us it finds a shell."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "What moves the shell?",
+        "answer": "a wave",
+        "options": [
+          "a bird",
+          "the wind",
+          "a wave"
+        ],
+        "explanation": "The last sentence says a wave washes it away."
+      }
+    ],
+    "passage": "A red crab sits on the sand. It finds a shell. A wave washes the shell away.",
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-reading"
+  },
+  {
+    "id": "online-g1-science",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "Science",
+    "title": "Explore and explain",
+    "format": "Multiple choice",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "Which living thing needs sunlight to grow?",
+        "answer": "a plant",
+        "options": [
+          "a stone",
+          "a plant",
+          "a cup"
+        ],
+        "explanation": "Plants use light to make food."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "Which body part helps us hear?",
+        "answer": "ears",
+        "options": [
+          "ears",
+          "eyes",
+          "feet"
+        ],
+        "explanation": "Ears detect sound."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "Which material usually lets us see through it?",
+        "answer": "clear glass",
+        "options": [
+          "wood",
+          "clear glass",
+          "cloth"
+        ],
+        "explanation": "Clear glass is transparent."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-science"
+  },
+  {
+    "id": "online-g1-science-words",
+    "version": 1,
+    "gradeLevel": 1,
+    "subject": "Science",
+    "title": "Science in your words",
+    "format": "Short answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "Name the body part used for seeing.",
+        "answer": "eyes",
+        "explanation": "Eyes help us see."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "What do we call frozen water?",
+        "answer": "ice",
+        "explanation": "Water becomes ice when it freezes."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "Complete: A bird has two ___.",
+        "answer": "wings",
+        "explanation": "Birds have wings."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g1-science-words"
+  },
+  {
+    "id": "online-g2-numbers",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "Mathematics",
+    "title": "Number practice",
+    "format": "Number answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "34 + 28",
+        "answer": "62",
+        "explanation": "34 + 20 + 8 = 62."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "71 − 36",
+        "answer": "35",
+        "explanation": "71 − 30 − 6 = 35."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "5 × 4",
+        "answer": "20",
+        "explanation": "Five groups of four make 20."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-numbers"
+  },
+  {
+    "id": "online-g2-problems",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "Mathematics",
+    "title": "Island word problems",
+    "format": "Word problems",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "Three trays hold 4 cups each. How many cups?",
+        "answer": "12",
+        "explanation": "3 × 4 = 12 cups."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "A class has 28 pencils and receives 15 more. How many now?",
+        "answer": "43",
+        "explanation": "28 + 15 = 43 pencils."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "Share 18 bananas equally among 3 children. How many each?",
+        "answer": "6",
+        "explanation": "18 ÷ 3 = 6 bananas each."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-problems"
+  },
+  {
+    "id": "online-g2-gaps",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "English",
+    "title": "Complete the sentence",
+    "format": "Fill the gaps",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "Yesterday we ___ to school. Use “walk” or “walked”.",
+        "answer": "walked",
+        "explanation": "Walked is the past tense."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "One child, two ___.",
+        "answer": "children",
+        "explanation": "Children is the plural of child."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "A naming word is called a ___.",
+        "answer": "noun",
+        "explanation": "A noun names a person, place or thing."
+      }
+    ],
+    "passage": null,
+    "wordBank": [
+      "walked",
+      "children",
+      "noun"
+    ],
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-gaps"
+  },
+  {
+    "id": "online-g2-vocabulary",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "English",
+    "title": "Word connections",
+    "format": "Matching",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "match",
+        "prompt": "Match “quick” to a similar word.",
+        "answer": "fast",
+        "options": [
+          "slow",
+          "fast",
+          "quiet"
+        ],
+        "explanation": "Quick and fast have similar meanings."
+      },
+      {
+        "id": "q2",
+        "type": "match",
+        "prompt": "Match “begin” to a similar word.",
+        "answer": "start",
+        "options": [
+          "finish",
+          "sleep",
+          "start"
+        ],
+        "explanation": "Begin means start."
+      },
+      {
+        "id": "q3",
+        "type": "match",
+        "prompt": "Match “empty” to its opposite.",
+        "answer": "full",
+        "options": [
+          "full",
+          "small",
+          "dry"
+        ],
+        "explanation": "Full is the opposite of empty."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-vocabulary"
+  },
+  {
+    "id": "online-g2-order",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "English",
+    "title": "Build clear sentences",
+    "format": "Sentence ordering",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "We",
+          "walked",
+          "to",
+          "school."
+        ],
+        "options": [
+          "school.",
+          "to",
+          "walked",
+          "We"
+        ],
+        "explanation": "We walked to school."
+      },
+      {
+        "id": "q2",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "The",
+          "small",
+          "bird",
+          "sings."
+        ],
+        "options": [
+          "sings.",
+          "bird",
+          "small",
+          "The"
+        ],
+        "explanation": "The small bird sings."
+      },
+      {
+        "id": "q3",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "Please",
+          "close",
+          "the",
+          "door."
+        ],
+        "options": [
+          "door.",
+          "the",
+          "close",
+          "Please"
+        ],
+        "explanation": "Please close the door."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-order"
+  },
+  {
+    "id": "online-g2-reading",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "English",
+    "title": "Read and discover",
+    "format": "Reading comprehension",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "How many seeds did Mina plant?",
+        "answer": "two",
+        "options": [
+          "one",
+          "two",
+          "three"
+        ],
+        "explanation": "The first sentence says two seeds."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "When did she water them?",
+        "answer": "each morning",
+        "options": [
+          "each morning",
+          "only at night",
+          "once a month"
+        ],
+        "explanation": "She watered them each morning."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "What appeared after a week?",
+        "answer": "a green shoot",
+        "options": [
+          "a flower",
+          "a green shoot",
+          "a fruit"
+        ],
+        "explanation": "The last sentence names a green shoot."
+      }
+    ],
+    "passage": "Mina planted two seeds in a pot. She watered them each morning. After a week, a green shoot appeared.",
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-reading"
+  },
+  {
+    "id": "online-g2-science",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "Science",
+    "title": "Explore and explain",
+    "format": "Multiple choice",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "What happens to ice when it gets warm enough?",
+        "answer": "it melts",
+        "options": [
+          "it melts",
+          "it grows roots",
+          "it becomes wood"
+        ],
+        "explanation": "Warming ice changes it to liquid water."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "Which animal is an insect?",
+        "answer": "a butterfly",
+        "options": [
+          "a fish",
+          "a butterfly",
+          "a lizard"
+        ],
+        "explanation": "Butterflies are insects with six legs."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "Which action helps reduce waste?",
+        "answer": "reuse a bottle",
+        "options": [
+          "throw litter",
+          "reuse a bottle",
+          "leave taps running"
+        ],
+        "explanation": "Reusing an item avoids using a new one."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-science"
+  },
+  {
+    "id": "online-g2-science-words",
+    "version": 1,
+    "gradeLevel": 2,
+    "subject": "Science",
+    "title": "Science in your words",
+    "format": "Short answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "Complete: Water is a solid when it is ___.",
+        "answer": "ice",
+        "explanation": "Ice is water in its solid state."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "What part of a plant usually takes in water from soil?",
+        "answer": "roots",
+        "explanation": "Roots absorb water from soil."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "Complete: An insect has ___ legs. Write a number.",
+        "answer": "6",
+        "explanation": "Insects have six legs."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g2-science-words"
+  },
+  {
+    "id": "online-g3-numbers",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "Mathematics",
+    "title": "Number practice",
+    "format": "Number answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "246 + 178",
+        "answer": "424",
+        "explanation": "246 + 100 + 70 + 8 = 424."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "8 × 7",
+        "answer": "56",
+        "explanation": "Eight groups of seven make 56."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "72 ÷ 9",
+        "answer": "8",
+        "explanation": "9 × 8 = 72."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-numbers"
+  },
+  {
+    "id": "online-g3-problems",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "Mathematics",
+    "title": "Island word problems",
+    "format": "Word problems",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "A shop sells 6 packs of 8 pencils. How many pencils?",
+        "answer": "48",
+        "explanation": "6 × 8 = 48 pencils."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "A boat travels 125 km then 87 km. How far altogether in km?",
+        "answer": "212",
+        "explanation": "125 + 87 = 212 km."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "Share 45 shells equally among 5 groups. How many per group?",
+        "answer": "9",
+        "explanation": "45 ÷ 5 = 9 shells per group."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-problems"
+  },
+  {
+    "id": "online-g3-gaps",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "English",
+    "title": "Complete the sentence",
+    "format": "Fill the gaps",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "The children ___ playing. Use “is” or “are”.",
+        "answer": "are",
+        "explanation": "A plural subject takes are."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "We stayed inside ___ it rained. Use “because” or “but”.",
+        "answer": "because",
+        "explanation": "Because introduces a reason."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "Complete the past tense: She ___ a letter. Use “write” or “wrote”.",
+        "answer": "wrote",
+        "explanation": "Wrote is the past tense of write."
+      }
+    ],
+    "passage": null,
+    "wordBank": [
+      "are",
+      "because",
+      "wrote"
+    ],
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-gaps"
+  },
+  {
+    "id": "online-g3-vocabulary",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "English",
+    "title": "Word connections",
+    "format": "Matching",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "match",
+        "prompt": "Match “careful” to its opposite.",
+        "answer": "careless",
+        "options": [
+          "careless",
+          "gentle",
+          "safe"
+        ],
+        "explanation": "Careless means without enough care."
+      },
+      {
+        "id": "q2",
+        "type": "match",
+        "prompt": "Which word describes a noun?",
+        "answer": "adjective",
+        "options": [
+          "verb",
+          "adjective",
+          "pronoun"
+        ],
+        "explanation": "An adjective describes a noun."
+      },
+      {
+        "id": "q3",
+        "type": "match",
+        "prompt": "Match “journey” to a similar word.",
+        "answer": "trip",
+        "options": [
+          "trip",
+          "desk",
+          "rest"
+        ],
+        "explanation": "A journey is a trip from one place to another."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-vocabulary"
+  },
+  {
+    "id": "online-g3-order",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "English",
+    "title": "Build clear sentences",
+    "format": "Sentence ordering",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "The",
+          "children",
+          "are",
+          "playing."
+        ],
+        "options": [
+          "playing.",
+          "are",
+          "children",
+          "The"
+        ],
+        "explanation": "The children are playing."
+      },
+      {
+        "id": "q2",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "We",
+          "waited",
+          "because",
+          "it",
+          "rained."
+        ],
+        "options": [
+          "rained.",
+          "it",
+          "because",
+          "waited",
+          "We"
+        ],
+        "explanation": "We waited because it rained."
+      },
+      {
+        "id": "q3",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "A",
+          "bright",
+          "bird",
+          "landed",
+          "nearby."
+        ],
+        "options": [
+          "nearby.",
+          "landed",
+          "bird",
+          "bright",
+          "A"
+        ],
+        "explanation": "A bright bird landed nearby."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-order"
+  },
+  {
+    "id": "online-g3-reading",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "English",
+    "title": "Read and discover",
+    "format": "Reading comprehension",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "Why did Ali bring a bag?",
+        "answer": "to collect rubbish",
+        "options": [
+          "to carry fish",
+          "to collect rubbish",
+          "to plant seeds"
+        ],
+        "explanation": "The bag was for the rubbish he noticed."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "How many friends helped?",
+        "answer": "two",
+        "options": [
+          "one",
+          "two",
+          "four"
+        ],
+        "explanation": "He asked two friends to help."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "What did they separate?",
+        "answer": "bottles",
+        "options": [
+          "bottles",
+          "boats",
+          "gloves"
+        ],
+        "explanation": "They sorted bottles from other waste."
+      }
+    ],
+    "passage": "Ali noticed rubbish beside the jetty. He brought gloves and a bag, then asked two friends to help. They sorted bottles from other waste.",
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-reading"
+  },
+  {
+    "id": "online-g3-science",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "Science",
+    "title": "Explore and explain",
+    "format": "Multiple choice",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "Which is a source of light?",
+        "answer": "the Sun",
+        "options": [
+          "the Moon",
+          "a mirror",
+          "the Sun"
+        ],
+        "explanation": "The Sun gives out its own light; the Moon reflects sunlight."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "Which force pulls objects towards Earth?",
+        "answer": "gravity",
+        "options": [
+          "gravity",
+          "sound",
+          "heat"
+        ],
+        "explanation": "Gravity pulls objects towards Earth."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "Which part of a plant makes most of its food?",
+        "answer": "leaves",
+        "options": [
+          "roots",
+          "leaves",
+          "flowers"
+        ],
+        "explanation": "Leaves use sunlight to make food."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-science"
+  },
+  {
+    "id": "online-g3-science-words",
+    "version": 1,
+    "gradeLevel": 3,
+    "subject": "Science",
+    "title": "Science in your words",
+    "format": "Short answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "Name the force that pulls objects towards Earth.",
+        "answer": "gravity",
+        "explanation": "Gravity attracts objects towards Earth."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "What is liquid water called when it freezes?",
+        "answer": "ice",
+        "explanation": "Freezing changes liquid water to ice."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "Name the star closest to Earth.",
+        "answer": "sun",
+        "explanation": "The Sun is our nearest star."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g3-science-words"
+  },
+  {
+    "id": "online-g4-numbers",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "Mathematics",
+    "title": "Number practice",
+    "format": "Number answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "3.6 + 2.75",
+        "answer": "6.35",
+        "explanation": "Write 3.60 + 2.75 and align decimal places."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "144 ÷ 6",
+        "answer": "24",
+        "explanation": "6 × 24 = 144."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "Round 3,746 to the nearest hundred.",
+        "answer": "3700",
+        "explanation": "The tens digit is 4, so round down to 3,700."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-numbers"
+  },
+  {
+    "id": "online-g4-problems",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "Mathematics",
+    "title": "Island word problems",
+    "format": "Word problems",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "A rectangle is 8 cm long and 5 cm wide. Find its area in square cm.",
+        "answer": "40",
+        "explanation": "Area = length × width = 8 × 5 = 40."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "A ribbon is 2 m long. Cut off 65 cm. How many cm remain?",
+        "answer": "135",
+        "explanation": "2 m = 200 cm; 200 − 65 = 135 cm."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "Three books cost 24 rufiyaa each. What is the total in rufiyaa?",
+        "answer": "72",
+        "explanation": "3 × 24 = 72 rufiyaa."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-problems"
+  },
+  {
+    "id": "online-g4-gaps",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "English",
+    "title": "Complete the sentence",
+    "format": "Fill the gaps",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "The waves moved ___. Use “gentle” or “gently”.",
+        "answer": "gently",
+        "explanation": "The adverb gently describes moved."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "___ going to the harbour. Use “Their” or “They’re”.",
+        "answer": "they're",
+        "explanation": "They’re means they are."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "The boat belongs to her. It is ___.",
+        "answer": "hers",
+        "explanation": "Hers is a possessive pronoun."
+      }
+    ],
+    "passage": null,
+    "wordBank": [
+      "gently",
+      "they're",
+      "hers"
+    ],
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-gaps"
+  },
+  {
+    "id": "online-g4-vocabulary",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "English",
+    "title": "Word connections",
+    "format": "Matching",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "match",
+        "prompt": "Which word means “to examine closely”?",
+        "answer": "inspect",
+        "options": [
+          "ignore",
+          "inspect",
+          "forget"
+        ],
+        "explanation": "Inspect means examine carefully."
+      },
+      {
+        "id": "q2",
+        "type": "match",
+        "prompt": "Match “ancient” to its opposite.",
+        "answer": "modern",
+        "options": [
+          "modern",
+          "old",
+          "early"
+        ],
+        "explanation": "Modern refers to the present or recent times."
+      },
+      {
+        "id": "q3",
+        "type": "match",
+        "prompt": "Which word is an adverb?",
+        "answer": "quietly",
+        "options": [
+          "quiet",
+          "quietly",
+          "silence"
+        ],
+        "explanation": "Quietly describes how an action happens."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-vocabulary"
+  },
+  {
+    "id": "online-g4-order",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "English",
+    "title": "Build clear sentences",
+    "format": "Sentence ordering",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "After",
+          "lunch,",
+          "we",
+          "visited",
+          "the",
+          "reef."
+        ],
+        "options": [
+          "reef.",
+          "the",
+          "visited",
+          "we",
+          "lunch,",
+          "After"
+        ],
+        "explanation": "After lunch, we visited the reef."
+      },
+      {
+        "id": "q2",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "The",
+          "turtle",
+          "swam",
+          "slowly",
+          "away."
+        ],
+        "options": [
+          "away.",
+          "slowly",
+          "swam",
+          "turtle",
+          "The"
+        ],
+        "explanation": "The turtle swam slowly away."
+      },
+      {
+        "id": "q3",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "Although",
+          "it",
+          "rained,",
+          "we",
+          "continued."
+        ],
+        "options": [
+          "continued.",
+          "we",
+          "rained,",
+          "it",
+          "Although"
+        ],
+        "explanation": "Although it rained, we continued."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-order"
+  },
+  {
+    "id": "online-g4-reading",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "English",
+    "title": "Read and discover",
+    "format": "Reading comprehension",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "What condition did the class change?",
+        "answer": "light",
+        "options": [
+          "water amount",
+          "light",
+          "type of seedling"
+        ],
+        "explanation": "One plant was in light and the other in darkness."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "What did they keep the same?",
+        "answer": "water amount",
+        "options": [
+          "water amount",
+          "location",
+          "light"
+        ],
+        "explanation": "Both received the same amount of water."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "Why measure for two weeks?",
+        "answer": "to observe change over time",
+        "options": [
+          "to observe change over time",
+          "to stop growth",
+          "to change the seed type"
+        ],
+        "explanation": "Repeated measurements show how growth changes over time."
+      }
+    ],
+    "passage": "A class compared two identical seedlings. One stood by a sunny window; the other stayed in a dark cupboard. Both received the same amount of water. The class measured their growth for two weeks.",
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-reading"
+  },
+  {
+    "id": "online-g4-science",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "Science",
+    "title": "Explore and explain",
+    "format": "Multiple choice",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "Which process changes liquid water into water vapour?",
+        "answer": "evaporation",
+        "options": [
+          "freezing",
+          "evaporation",
+          "melting"
+        ],
+        "explanation": "Evaporation changes liquid water into gas."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "Which material usually conducts electricity well?",
+        "answer": "copper",
+        "options": [
+          "rubber",
+          "plastic",
+          "copper"
+        ],
+        "explanation": "Copper is a metal and a good electrical conductor."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "In a food chain, what is a green plant?",
+        "answer": "a producer",
+        "options": [
+          "a producer",
+          "a predator",
+          "a decomposer"
+        ],
+        "explanation": "A green plant produces its own food."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-science"
+  },
+  {
+    "id": "online-g4-science-words",
+    "version": 1,
+    "gradeLevel": 4,
+    "subject": "Science",
+    "title": "Science in your words",
+    "format": "Short answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "Name the process that changes liquid water into water vapour.",
+        "answer": "evaporation",
+        "explanation": "Evaporation changes liquid water to gas."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "Complete: A material that allows electricity to flow is a ___.",
+        "answer": "conductor",
+        "explanation": "A conductor allows electric current to flow."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "Complete: An animal that eats only plants is a ___.",
+        "answer": "herbivore",
+        "explanation": "Herbivores feed on plants."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g4-science-words"
+  },
+  {
+    "id": "online-g5-numbers",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "Mathematics",
+    "title": "Number practice",
+    "format": "Number answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "25% of 160",
+        "answer": "40",
+        "explanation": "25% is one quarter; 160 ÷ 4 = 40."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "2.4 × 5",
+        "answer": "12",
+        "explanation": "24 tenths × 5 = 120 tenths = 12."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "0.75 + 0.125",
+        "answer": "0.875",
+        "explanation": "Align decimal places: 0.750 + 0.125 = 0.875."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-numbers"
+  },
+  {
+    "id": "online-g5-problems",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "Mathematics",
+    "title": "Island word problems",
+    "format": "Word problems",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "number",
+        "prompt": "A 200-rufiyaa bag has a 15% discount. What is the sale price in rufiyaa?",
+        "answer": "170",
+        "explanation": "15% of 200 is 30; 200 − 30 = 170."
+      },
+      {
+        "id": "q2",
+        "type": "number",
+        "prompt": "A rectangle has area 72 square cm and width 8 cm. Find its length in cm.",
+        "answer": "9",
+        "explanation": "Length = area ÷ width = 72 ÷ 8 = 9."
+      },
+      {
+        "id": "q3",
+        "type": "number",
+        "prompt": "A tank holds 60 litres and is three quarters full. How many litres are in it?",
+        "answer": "45",
+        "explanation": "60 ÷ 4 × 3 = 45 litres."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-problems"
+  },
+  {
+    "id": "online-g5-gaps",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "English",
+    "title": "Complete the sentence",
+    "format": "Fill the gaps",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "Neither Sara nor her sister ___ late. Use “is” or “are”.",
+        "answer": "is",
+        "explanation": "Both alternatives are singular, so use is."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "If I had wings, I ___ fly. Use “would” or “will”.",
+        "answer": "would",
+        "explanation": "Would describes an imagined situation."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "The reef ___ we visited was healthy. Use “which” or “who”.",
+        "answer": "which",
+        "explanation": "Which can refer to a thing such as a reef."
+      }
+    ],
+    "passage": null,
+    "wordBank": [
+      "is",
+      "would",
+      "which"
+    ],
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-gaps"
+  },
+  {
+    "id": "online-g5-vocabulary",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "English",
+    "title": "Word connections",
+    "format": "Matching",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "match",
+        "prompt": "Which word means “a conclusion based on evidence”?",
+        "answer": "inference",
+        "options": [
+          "inference",
+          "decoration",
+          "instruction"
+        ],
+        "explanation": "An inference uses evidence and reasoning."
+      },
+      {
+        "id": "q2",
+        "type": "match",
+        "prompt": "Match “scarce” to a similar word.",
+        "answer": "limited",
+        "options": [
+          "plentiful",
+          "limited",
+          "ordinary"
+        ],
+        "explanation": "Scarce means in short supply."
+      },
+      {
+        "id": "q3",
+        "type": "match",
+        "prompt": "Which word introduces a contrast?",
+        "answer": "however",
+        "options": [
+          "therefore",
+          "however",
+          "because"
+        ],
+        "explanation": "However signals a contrasting idea."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-vocabulary"
+  },
+  {
+    "id": "online-g5-order",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "English",
+    "title": "Build clear sentences",
+    "format": "Sentence ordering",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "Because",
+          "the",
+          "reef",
+          "was",
+          "fragile,",
+          "we",
+          "kept",
+          "our",
+          "distance."
+        ],
+        "options": [
+          "distance.",
+          "our",
+          "kept",
+          "we",
+          "fragile,",
+          "was",
+          "reef",
+          "the",
+          "Because"
+        ],
+        "explanation": "Because the reef was fragile, we kept our distance."
+      },
+      {
+        "id": "q2",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "The",
+          "team",
+          "recorded",
+          "evidence",
+          "before",
+          "drawing",
+          "conclusions."
+        ],
+        "options": [
+          "conclusions.",
+          "drawing",
+          "before",
+          "evidence",
+          "recorded",
+          "team",
+          "The"
+        ],
+        "explanation": "The team recorded evidence before drawing conclusions."
+      },
+      {
+        "id": "q3",
+        "type": "order",
+        "prompt": "Make a sentence.",
+        "answer": [
+          "If",
+          "we",
+          "reduce",
+          "waste,",
+          "our",
+          "island",
+          "benefits."
+        ],
+        "options": [
+          "benefits.",
+          "island",
+          "our",
+          "waste,",
+          "reduce",
+          "we",
+          "If"
+        ],
+        "explanation": "If we reduce waste, our island benefits."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-order"
+  },
+  {
+    "id": "online-g5-reading",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "English",
+    "title": "Read and discover",
+    "format": "Reading comprehension",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "What pattern did they observe?",
+        "answer": "fewer fish near damaged coral",
+        "options": [
+          "more fish near damaged coral",
+          "fewer fish near damaged coral",
+          "no fish anywhere"
+        ],
+        "explanation": "The first sentence reports fewer fish near damaged coral."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "What explanation did they suggest?",
+        "answer": "healthy coral provides shelter",
+        "options": [
+          "fish dislike water",
+          "healthy coral provides shelter",
+          "boats create coral"
+        ],
+        "explanation": "They suggested that healthy branches provide shelter."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "Why plan further surveys?",
+        "answer": "one observation cannot establish the cause",
+        "options": [
+          "one observation cannot establish the cause",
+          "they had already proved the cause",
+          "to stop recording evidence"
+        ],
+        "explanation": "Further evidence is needed to investigate the proposed explanation."
+      }
+    ],
+    "passage": "A team counted fewer fish near damaged coral than near healthy coral. They suggested that healthy branches provide shelter. They planned further surveys because one observation could not establish the cause.",
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-reading"
+  },
+  {
+    "id": "online-g5-science",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "Science",
+    "title": "Explore and explain",
+    "format": "Multiple choice",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "choice",
+        "prompt": "Why does the Moon appear bright?",
+        "answer": "it reflects sunlight",
+        "options": [
+          "it reflects sunlight",
+          "it makes its own light",
+          "it burns fuel"
+        ],
+        "explanation": "The Moon reflects light from the Sun."
+      },
+      {
+        "id": "q2",
+        "type": "choice",
+        "prompt": "What should a fair test usually change?",
+        "answer": "one variable",
+        "options": [
+          "every variable",
+          "one variable",
+          "no variables"
+        ],
+        "explanation": "Change one variable and control relevant others."
+      },
+      {
+        "id": "q3",
+        "type": "choice",
+        "prompt": "Which change is usually reversible?",
+        "answer": "melting ice",
+        "options": [
+          "burning paper",
+          "cooking an egg",
+          "melting ice"
+        ],
+        "explanation": "Melted ice can be frozen again."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-science"
+  },
+  {
+    "id": "online-g5-science-words",
+    "version": 1,
+    "gradeLevel": 5,
+    "subject": "Science",
+    "title": "Science in your words",
+    "format": "Short answers",
+    "questions": [
+      {
+        "id": "q1",
+        "type": "text",
+        "prompt": "Name the process in which water vapour cools into liquid water.",
+        "answer": "condensation",
+        "explanation": "Condensation changes gas to liquid."
+      },
+      {
+        "id": "q2",
+        "type": "text",
+        "prompt": "Complete: A proposed explanation that can be tested is a ___.",
+        "answer": "hypothesis",
+        "explanation": "A hypothesis can be investigated using evidence."
+      },
+      {
+        "id": "q3",
+        "type": "text",
+        "prompt": "What gas do plants take in to make food?",
+        "answer": "carbon dioxide",
+        "explanation": "Plants use carbon dioxide during photosynthesis."
+      }
+    ],
+    "passage": null,
+    "wordBank": null,
+    "estimatedMinutes": 5,
+    "href": "/worksheets?sheet=online-g5-science-words"
+  }
+]

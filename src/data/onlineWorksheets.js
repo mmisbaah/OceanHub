@@ -1,4 +1,5 @@
-// Supplemental practice using the hub's existing Grade 1–5 labels.
+import {expandedWorksheets} from './expandedWorksheets.js';
+// Original worksheets are kept intact for saved drafts and results.
 // Each row contains a prompt, accepted answer, and an explanation.
 const grades = [
   {
@@ -55,7 +56,7 @@ const grades = [
 
 function textQuestions(rows, type='text') { return rows.map(([prompt,answer,explanation],i)=>({id:`q${i+1}`,type,prompt,answer:String(answer),explanation})); }
 function choices(rows, type='choice') { return rows.map(([prompt,answer,options,explanation],i)=>({id:`q${i+1}`,type,prompt,answer,options,explanation})); }
-export const onlineWorksheets = grades.flatMap((g,index)=>{
+export const legacyWorksheets = grades.flatMap((g,index)=>{
   const grade=index+1;
   const sets=[
     ['numbers','Mathematics','Number practice','Number answers',textQuestions(g.numbers,'number')],
@@ -69,4 +70,6 @@ export const onlineWorksheets = grades.flatMap((g,index)=>{
   ];
   return sets.map(([slug,subject,title,format,questions])=>({id:`online-g${grade}-${slug}`,version:1,gradeLevel:grade,subject,title,format,questions,passage:slug==='reading'?g.reading[0]:null,wordBank:slug==='gaps'?g.gaps.map(row=>String(row[1])):null,estimatedMinutes:5,href:`/worksheets?sheet=online-g${grade}-${slug}`}));
 });
-export const onlineWorksheetResources=onlineWorksheets.map(w=>({id:w.id,title:w.title,subject:w.subject,gradeLevel:w.gradeLevel,frameworkLevel:null,activityType:'Worksheet',language:'English',curriculumOutcomeCode:`PRACTICE_G${w.gradeLevel}`,strand:w.subject==='English'?'Reading & Viewing':w.subject,keyStage:w.gradeLevel<=3?'Key Stage 1':'Key Stage 2',topics:[w.format,'online','answerable','saved progress'],href:w.href,estimatedMinutes:w.estimatedMinutes,isPrintable:true,isOnline:true,offlineAvailable:false,reviewStatus:'Supplemental practice; educator review pending'}));
+export const onlineWorksheets=[...expandedWorksheets,...legacyWorksheets];
+export {expandedWorksheets};
+export const onlineWorksheetResources=onlineWorksheets.map(w=>({id:w.id,title:`${w.title}${w.difficulty?` · ${w.difficulty}`:''}`,subject:w.subject,gradeLevel:w.gradeLevel,frameworkLevel:null,activityType:'Worksheet',language:'English',curriculumOutcomeCode:`PRACTICE_G${w.gradeLevel}`,strand:w.subject==='English'?'Reading & Viewing':w.subject,keyStage:w.gradeLevel<=3?'Key Stage 1':'Key Stage 2',topics:[w.format,w.difficulty||'Earlier quick practice','online','answerable','saved progress'],href:w.href,estimatedMinutes:w.estimatedMinutes,isPrintable:true,isOnline:true,offlineAvailable:false,reviewStatus:'Supplemental practice; educator review pending'}));
