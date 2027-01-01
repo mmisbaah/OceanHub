@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import WorksheetSpotlight from './WorksheetSpotlight';
 import {appGroups} from '../data/appGroups';
 import './app-islands.css';
 
@@ -34,11 +35,13 @@ export default function AppIslands() {
       <div className="island-welcome-copy">
         <p className="eyebrow">WELCOME TO YOUR LEARNING ISLAND</p>
         <h1 id="island-title">Little explorers.<br/><em>Big discoveries.</em></h1>
-        <p>Your home for learning apps, web games and printable adventures.</p>
+        <p>Your home for learning apps, web games and online worksheets.</p>
+        <a className="primary" href="/worksheets">Answer worksheets online →</a>
         <a href="#island-subjects">Choose your adventure <span aria-hidden="true">↓</span></a>
       </div>
       <img className="island-greeter" src="/assets/apps/english.png" alt="A friendly dolphin welcomes you" width="140" height="140"/>
     </div>
+    <WorksheetSpotlight/>
     <div className="adventure-toolbar">
       <div><h2>What would you like to do?</h2><p>Choose a type, then pick a subject. Each card opens its own app.</p></div>
       <div className="adventure-filters" role="group" aria-label="Choose app type">{filters.map(([id,icon,label])=><button type="button" key={id} aria-pressed={type===id} onClick={()=>setType(id)}><span aria-hidden="true">{icon}</span> {label}</button>)}</div>
