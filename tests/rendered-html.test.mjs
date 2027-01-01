@@ -4,7 +4,7 @@ import test from 'node:test';
 import {pathToFileURL} from 'node:url';
 const workerUrl=new URL('../dist/server/index.js',import.meta.url);
 const {default:worker}=await import(workerUrl.href);
-for(const path of ['/','/learn','/library','/parent','/teacher','/diagnostic','/join','/about-our-content','/bridge'])test(`renders ${path} from the production Worker`,async()=>{
+for(const path of ['/','/worksheets','/worksheets?sheet=online-g5-science','/learn','/library','/parent','/teacher','/diagnostic','/join','/about-our-content','/bridge'])test(`renders ${path} from the production Worker`,async()=>{
  const response=await worker.fetch(new Request(`http://localhost${path}`,{headers:{accept:'text/html'}}),{ASSETS:{fetch:async()=>new Response('Not found',{status:404})}},{waitUntil(){},passThroughOnException(){}});
  assert.equal(response.status,200);assert.match(response.headers.get('content-type')||'',/text\/html/);const html=await response.text();assert.doesNotMatch(html,/Internal Server Error|ReferenceError|is not defined/);if(path==='/'){assert.match(html,/My learning/);assert.match(html,/Science Lagoon/);assert.ok(html.includes('https://science.atollingo.com/'));}if(path==='/teacher')assert.match(html,/Teacher|teacher|TEACHER/);if(path==='/about-our-content')assert.match(html,/educator review pending/);
 });

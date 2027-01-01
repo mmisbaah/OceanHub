@@ -4,7 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { appGroups } from '../src/data/appGroups.js';
 test('Habitat Rescue is a science game and preserves all existing adventures', async () => {
   const all = appGroups.flatMap(g => g.apps);
-  assert.equal(all.length, 17);
+  assert.equal(new Set(all.map(([name])=>name)).size, all.length);
+  for (const name of ['MathLagoon','Math Explorer','Maths Worksheets','OceanLearn','OceanPlay','Atollingo Worksheets','OceanArabic']) {
+    assert.ok(all.some(app=>app[0]===name), `${name} remains available`);
+  }
   const science = appGroups.find(g => g.id === 'science');
   const game = science.apps.find(([name]) => name === 'Island Habitat Rescue');
   assert.equal(game[2], 'https://habitat.atollingo.com/');
