@@ -7,6 +7,7 @@ import {personalStorageState,startPersonalStorage,subscribePersonalStorage,works
 import {answered,isCorrect,loadWorksheetBook,saveWorksheet,scoreWorksheet,validDraft} from '../utils/worksheetProgress';
 import './online-worksheets.css';
 import './worksheet-expansion.css';
+import './personal-storage.css';
 
 function AnswerField({question:q,value,onChange,disabled}){
   if(q.type==='order')return <div className="worksheet-order">
@@ -57,6 +58,7 @@ export default function OnlineWorksheetsPage(){
   },[]);
 
   const sheet=onlineWorksheets.find(w=>w.id===selected);
+  const storageHref='/account?returnTo='+encodeURIComponent(sheet?sheet.href:'/worksheets');
   const raw=sheet&&session.book[sheet.id],draft=sheet&&validDraft(sheet,raw)?raw:null;
   const answers=draft?.answers||{},checked=!!draft?.checked;
   const attempted=sheet?sheet.questions.filter(q=>answered(q,answers[q.id])).length:0;
@@ -104,7 +106,13 @@ export default function OnlineWorksheetsPage(){
       <p className="eyebrow">YOUR ONLINE WORKSHEET ISLAND</p><h1>Fill it in. Find out. Grow.</h1>
       <p>Grades 1–5 · {expandedWorksheets.length} full worksheets · Easy, Medium and Hard · 5–10 questions each</p>
       <p>Practising as <strong>{session.name}</strong> · {completedIn(expandedWorksheets)} full worksheets completed · {completedIn(legacyWorksheets)} earlier practices completed</p>
-      <p className="muted">{storageAccount.account?'Worksheet progress saves on this device and syncs to your own connected storage.':'Progress saves in this browser. Connect your own Google Drive to continue on other devices. Guest work stays under Guest.'} <a href="/account">{storageAccount.account?'Manage my storage':'Student sign in'}</a></p>
+      <section className="worksheet-storage-callout" aria-labelledby="worksheet-storage-title">
+        <span className="storage-free">Free with your Google account</span>
+        <h2 id="worksheet-storage-title">Keep your answers on any device</h2>
+        {storageAccount.account?<><p>Connected as <strong>{storageAccount.account.email}</strong>. Your worksheet answers save in this browser and sync to your Google Drive.</p><a className="primary" href={storageHref}>Copy earlier browser progress</a> <a href={storageHref}>Manage my storage</a></>:<><p>Your answers currently save in this browser. Connect Google to take them with you.</p><a className="primary" href={storageHref}>Sign in with Google · Free</a></>}
+        <ol><li>Sign in with Google on this device.</li><li>Choose your Guest or learner work, then copy your saved worksheets.</li><li>On another device, sign in with the same Google account to continue.</li></ol>
+        <p className="muted">Copying keeps your original browser progress. Only copy your own work. No subscription needed.</p>
+      </section>
       {storageAccount.account&&<p role="status">{storageAccount.status} {storageAccount.error&&<a href="/account">Reconnect or retry storage sync.</a>}</p>}
       {storageError&&<p className="worksheet-warning" role="alert">{storageError}</p>}
     </header>
