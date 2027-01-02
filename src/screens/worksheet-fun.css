@@ -55,6 +55,7 @@
 .fun-choices label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border: 3px solid #d4e9ee; border-radius: 18px; background: #fff; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
 .fun-choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .fun-letter { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--wash); color: var(--text); font-weight: 900; }
+.fun-option-pic { font-size: 1.5rem; line-height: 1; flex: none; }
 .fun-choices label:hover { border-color: var(--tile); }
 .fun-choices label.is-picked { border-color: var(--tile); background: var(--wash); }
 .fun-choices label.is-picked .fun-letter { background: var(--tile); color: #fff; }

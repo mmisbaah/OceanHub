@@ -1,7 +1,10 @@
 // Kid-friendly presentation for worksheet questions.
 // Nothing here changes a question's prompt, answer or id, so saved progress and
-// marking stay exactly as they were: it only adds a guide character, a short
-// cue, a story for bare sums and countable pictures for small numbers.
+// marking stay exactly as they were: it only adds a short cue, a picture that
+// comes from the question's own words (see worksheetPictures.js), a story for
+// bare sums told by a guide character, and countable pictures for small numbers.
+
+import { pictureFor, choicePictures } from './worksheetPictures.js';
 
 const GUIDES = {
   Mathematics: [
@@ -81,6 +84,9 @@ export function funFor(sheet, question, index) {
   return {
     guide,
     cue,
+    // A bare sum's picture is the thing its story counts.
+    picture: pictureFor(question, sum ? thing : null),
+    choicePictures: choicePictures(question),
     story: sum ? story(sum, guide, thing) : null,
     equation: sum ? `${sum.a} ${sum.op} ${sum.b} = ?` : null,
     visual: sum ? visual(sum, thing) : null,
