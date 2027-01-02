@@ -1,1 +1,13 @@
 .personal-storage{max-width:800px;margin:auto}.personal-storage select{width:100%;box-sizing:border-box}.storage-warning{padding:1rem;background:#fff1d6;color:#703e00;border-radius:12px}.storage-checkbox{display:flex;align-items:flex-start;gap:.65rem}.storage-checkbox input{width:auto}.personal-storage button:disabled{opacity:.6;cursor:not-allowed}
+
+.worksheet-storage-callout{margin:1.25rem 0;padding:1.25rem;border:2px solid #087f8c;border-radius:16px;background:#effafa;color:#163c47}
+.worksheet-storage-callout h2{margin:.6rem 0;font-size:1.4rem}
+.worksheet-storage-callout .primary{display:inline-block;margin:.25rem .5rem .25rem 0}
+.storage-free{font-weight:700;color:#075c65}
+.worksheet-storage-callout ol{padding-left:1.4rem;line-height:1.7}
+.storage-steps{padding:1rem;border-radius:12px;background:#effafa}
+.storage-steps ol{list-style:none;padding:0;margin:0;display:flex;gap:1rem;flex-wrap:wrap}
+.storage-steps li[aria-current=step]{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.storage-success{border:2px solid #087f8c}
+@media(max-width:600px){.worksheet-storage-callout .primary{display:block;text-align:center}.storage-steps ol{display:grid;gap:.7rem}}
+@media print{.worksheet-storage-callout,.storage-steps{display:none}}

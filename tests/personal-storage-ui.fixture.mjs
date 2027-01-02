@@ -33,8 +33,14 @@ const {default:Account}=await import('../src/screens/PersonalStoragePage.jsx');
 const {default:Worksheets}=await import('../src/screens/OnlineWorksheetsPage.jsx');
 const root=createRoot(document.getElementById('root'));
 const findButton=text=>[...document.querySelectorAll('button')].find(button=>button.textContent===text);
-async function settle(){for(let i=0;i<12;i++)await act(async()=>{await Promise.resolve();});}
+async function settle(){for(let i=0;i<60;i++)await act(async()=>{await Promise.resolve();});}
 try{
+ history.replaceState(null,'','/worksheets?sheet=online-g1-numbers');
+ await act(async()=>root.render(React.createElement(Worksheets)));await settle();
+ const signInLink=[...document.querySelectorAll('a')].find(a=>a.textContent==='Sign in with Google · Free');
+ assert.ok(signInLink);assert.equal(new URL(signInLink.href).searchParams.get('returnTo'),'/worksheets?sheet=online-g1-numbers');
+ assert.match(document.body.textContent,/Only copy your own work/);
+ history.replaceState(null,'',signInLink.getAttribute('href'));
  await act(async()=>root.render(React.createElement(Account)));await settle();
  assert.match(document.body.textContent,/Choose your storage account/);assert.doesNotMatch(document.body.textContent,/Loading your saved session/);
  assert.ok(findButton('Continue with Google Drive'));assert.equal(findButton('Continue with Google Drive').disabled,false);assert.ok(!findButton('Continue with Microsoft OneDrive'));
@@ -44,6 +50,9 @@ try{
  await act(async()=>document.querySelector('.storage-checkbox input').click());assert.equal(findButton('Copy my saved worksheets').disabled,false);
  await act(async()=>findButton('Copy my saved worksheets').click());await settle();
  assert.match(document.body.textContent,/Worksheets copied to your own storage/);assert.equal(localStorage.getItem('atollingo_worksheet_progress_v1:guest'),original);
+ assert.match(document.body.textContent,/Your progress is ready to travel/);
+ assert.equal([...document.querySelectorAll('a')].find(a=>a.textContent==='Return to my worksheet →').getAttribute('href'),'/worksheets?sheet=online-g1-numbers');
+ assert.match(document.body.textContent,/same Google account/);
  assert.ok([...files.values()].some(file=>file.name.startsWith('atollingo-archive-')));assert.ok([...files.values()].some(file=>file.name.startsWith('atollingo-current-')));
  history.replaceState(null,'','/worksheets?sheet=online-g1-numbers');await act(async()=>root.render(React.createElement(Worksheets)));await settle();
  assert.match(document.body.textContent,/3 of 3 correct/);assert.equal(document.querySelector('.worksheet-question input').value,'12');assert.equal(document.querySelector('.worksheet-question input').disabled,true);
@@ -52,5 +61,7 @@ try{
  await act(async()=>findButton('Sign out').click());await settle();assert.match(document.body.textContent,/Choose your storage account/);assert.equal(sessionStorage.getItem('atollingo_personal_storage_session_v1'),null);
  assert.equal(localStorage.getItem('atollingo_worksheet_progress_v1:guest'),original);
  history.replaceState(null,'','/worksheets?sheet=online-g1-numbers');await act(async()=>root.render(React.createElement(Worksheets)));assert.match(document.body.textContent,/3 of 3 correct/);assert.match(document.body.textContent,/Guest/);
+ history.replaceState(null,'','/account?returnTo=https://untrusted.example');await act(async()=>root.render(React.createElement(Account)));await settle();
+ assert.equal([...document.querySelectorAll('a')].find(a=>a.textContent==='Keep practising in this browser →').getAttribute('href'),'/worksheets');
  console.log('Guest startup, Google sign-in, copy consent, progress preservation, account ownership and sign-out all pass with provider fixtures.');
 }finally{await act(async()=>root.unmount());for(const id of intervals)clearInterval(id);globalThis.setInterval=originalSetInterval;dom.window.close();}
