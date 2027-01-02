@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { APPS, SUBJECTS, CONTENT_TYPES, GRADE_RANGES, gradeLabel, appsForFilter, appGroups } from '../src/data/appCatalog.js';
+import { APPS, SUBJECTS, CONTENT_TYPES, GRADE_RANGES, gradeLabel, appsForFilter, appGroups, HUB_SECTIONS, appsInSection, subjectGroups } from '../src/data/appCatalog.js';
+import { stat } from 'node:fs/promises';
 import { AVATARS, avatarFor } from '../src/data/avatars.js';
 import { buildAppUrl, recordLastApp, getLastApp, getReadingSettings, safeRead, safeWrite, storageAvailable } from '../src/utils/appLinks.js';
 
@@ -31,6 +32,27 @@ test('every app card has the full schema', () => {
 test('every AppIcon glyph named in the catalog exists', async () => {
   const source = await readFile(new URL('../src/components/AppIcon.jsx', import.meta.url), 'utf8');
   for (const app of APPS) assert.match(source, new RegExp(`\\n  ${app.icon}: `), app.icon);
+});
+
+test('every app has a picture icon and a screenshot that exist and stay small', async () => {
+  for (const app of APPS) {
+    assert.equal(app.image, `/assets/apps/icons/${app.id}.webp`);
+    assert.equal(app.shot, `/assets/apps/shots/${app.id}.webp`);
+    assert.ok(app.shotAlt && app.shotAlt.length > 20, `${app.id} screenshot description`);
+    const icon = await stat(new URL(`../public${app.image}`, import.meta.url));
+    const shot = await stat(new URL(`../public${app.shot}`, import.meta.url));
+    assert.ok(icon.size < 25_000, `${app.id} icon is ${icon.size} bytes`);
+    assert.ok(shot.size < 60_000, `${app.id} screenshot is ${shot.size} bytes`);
+  }
+});
+
+test('home sections list every app exactly once, games grouped by subject', () => {
+  const placed = HUB_SECTIONS.flatMap(section => appsInSection(section).map(app => app.id));
+  assert.deepEqual([...placed].sort(), APPS.map(app => app.id).sort());
+  const games = HUB_SECTIONS.find(section => section.bySubject);
+  const groups = subjectGroups(appsInSection(games));
+  assert.deepEqual(groups.map(g => g.id), ['mathematics', 'science', 'english', 'creative']);
+  assert.equal(groups.flatMap(g => g.apps).length, appsInSection(games).length);
 });
 
 test('avatars have unique descriptive names', () => {
