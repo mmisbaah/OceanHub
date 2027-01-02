@@ -47,6 +47,7 @@ export default function OnlineWorksheetsPage(){
     }
     startPersonalStorage();refresh();
     const unsubscribe=subscribePersonalStorage(()=>setStorageAccount(personalStorageState()));
+    setStorageAccount(personalStorageState());
     const q=new URLSearchParams(location.search),initial=onlineWorksheets.find(w=>w.id===q.get('sheet'));
     setSelected(initial?.id||'');
     setCollection(initial&&!initial.difficulty?'earlier':'full');
