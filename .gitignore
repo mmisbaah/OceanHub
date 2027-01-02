@@ -19,6 +19,7 @@
 /out/
 
 # misc
+/public/storage-msal-bridge.js
 .DS_Store
 *.pem
 

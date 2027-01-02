@@ -15,5 +15,7 @@ export function validDraft(sheet,draft){return draft?.version===sheet.version&&d
 export function saveWorksheet(storage,learner,book,sheet,answers,checked=false,countAttempt=checked){
   const previous=book[sheet.id];const correct=scoreWorksheet(sheet,answers);
   const draft={version:sheet.version,answers,checked,updatedAt:new Date().toISOString(),best:Math.max(previous?.best||0,checked?correct:0),attempts:(previous?.attempts||0)+(countAttempt?1:0)};
-  const next={...book,[sheet.id]:draft};storage.setItem(`${WORKSHEET_KEY}:${learner}`,JSON.stringify(next));return next;
+  const next={...book,[sheet.id]:draft};storage.setItem(`${WORKSHEET_KEY}:${learner}`,JSON.stringify(next));
+  if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('atollingo-worksheet-saved',{detail:{learner}}));
+  return next;
 }
