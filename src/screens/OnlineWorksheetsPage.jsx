@@ -105,6 +105,7 @@ export default function OnlineWorksheetsPage(){
     <header className="worksheet-intro">
       <p className="eyebrow">YOUR ONLINE WORKSHEET ISLAND</p><h1>Fill it in. Find out. Grow.</h1>
       <p>Grades 1–5 · {expandedWorksheets.length} full worksheets · Easy, Medium and Hard · 5–10 questions each</p>
+      <p><a className="primary" href="/worksheets/my">My Worksheets · Continue saved work →</a></p>
       <p>Practising as <strong>{session.name}</strong> · {completedIn(expandedWorksheets)} full worksheets completed · {completedIn(legacyWorksheets)} earlier practices completed</p>
       <section className="worksheet-storage-callout" aria-labelledby="worksheet-storage-title">
         <span className="storage-free">Free with your Google account</span>
