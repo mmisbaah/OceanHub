@@ -103,7 +103,7 @@ export default function OnlineWorksheetsPage(){
       <p className="eyebrow">YOUR ONLINE WORKSHEET ISLAND</p><h1>Fill it in. Find out. Grow.</h1>
       <p>Grades 1–5 · {expandedWorksheets.length} full worksheets · Easy, Medium and Hard · 5–10 questions each</p>
       <p>Practising as <strong>{session.name}</strong> · {completedIn(expandedWorksheets)} full worksheets completed · {completedIn(legacyWorksheets)} earlier practices completed</p>
-      <p className="muted">{storageAccount.account?'Worksheet progress saves on this device and syncs to your own connected storage.':'Progress saves in this browser. Connect your own Google Drive or OneDrive to continue on other devices. Guest work stays under Guest.'} <a href="/account">{storageAccount.account?'Manage my storage':'Student sign in'}</a></p>
+      <p className="muted">{storageAccount.account?'Worksheet progress saves on this device and syncs to your own connected storage.':'Progress saves in this browser. Connect your own Google Drive to continue on other devices. Guest work stays under Guest.'} <a href="/account">{storageAccount.account?'Manage my storage':'Student sign in'}</a></p>
       {storageAccount.account&&<p role="status">{storageAccount.status} {storageAccount.error&&<a href="/account">Reconnect or retry storage sync.</a>}</p>}
       {storageError&&<p className="worksheet-warning" role="alert">{storageError}</p>}
     </header>

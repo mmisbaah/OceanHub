@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createStorageProvider,snapshot,GOOGLE_SCOPES,MICROSOFT_SCOPES} from '../src/utils/personalStorageProviders.js';
 import {createProgressSync,storageOwner} from '../src/utils/personalStorageSync.js';
-import {readStorageSession,SESSION_KEY} from '../src/utils/personalStorageAuth.js';
+import {readStorageSession,SESSION_KEY,configuredProviders} from '../src/utils/personalStorageAuth.js';
 import {legacyWorksheets,expandedWorksheets} from '../src/data/onlineWorksheets.js';
 import {WORKSHEET_KEY,saveWorksheet,loadWorksheetBook} from '../src/utils/worksheetProgress.js';
 const memory=()=>{const rows=new Map();return {rows,getItem:key=>rows.get(key)||null,setItem:(key,value)=>rows.set(key,value)};};
@@ -97,6 +97,10 @@ test('tab sessions validate account identity and do not put OAuth tokens into wo
   for(const invalid of [{...value,provider:'other'},{...value,id:'../foreign'},{...value,accessToken:''},{...value,expiresAt:'tomorrow'}]){storage.setItem(SESSION_KEY,JSON.stringify(invalid));assert.equal(readStorageSession(storage),null);}
   assert.equal(readStorageSession({getItem(){throw Error('Storage blocked');}}),null);
   assert.ok(!JSON.stringify(snapshot({})).includes('private-test-token'));
+});
+
+test('the approved release enables Google only and needs no Microsoft registration',()=>{
+  assert.deepEqual(configuredProviders(),{google:true,microsoft:false});
 });
 
 test('edits made while a cloud write is in flight are included in the next sync without losing the newer answers',async()=>{

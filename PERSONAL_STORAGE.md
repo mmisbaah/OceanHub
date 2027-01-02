@@ -1,10 +1,12 @@
 # Student-owned worksheet storage
 
-Students choose Google Drive or Microsoft OneDrive on `/account`. A supported account can use Gmail, Outlook, a school email or another address linked to that provider. This does not promise arbitrary mailbox/IMAP storage. The app saves directly into the student's provider app folder and keeps a separate local worksheet cache. There is no OceanHub student database, no email/password collection by OceanHub and no Firebase dependency.
+This release enables **Google Drive only** on `/account`, as requested. A Google account can use Gmail, a school email or another address linked to Google. Microsoft support remains inactive for a future release. The app saves directly into the student's private Google app folder and keeps a separate local worksheet cache. There is no OceanHub student database, no email/password collection by OceanHub and no Firebase dependency.
 
 ## Required activation
 
-`personal-storage.config.json` currently contains empty public OAuth client IDs. Both connections are deliberately disabled until site-owner setup is complete. The production workflow blocks deployment with missing IDs; PR builds and local tests still work. Do not merge before configuring both providers and checking real sign-in. No OAuth applications or grants were created during implementation.
+The Google OAuth web client is configured for `https://atollingo.com` and `https://www.atollingo.com` in the dedicated `atollingo-student-storage` project. The owner approved the registration and Drive API terms. The Drive API is enabled, the external app is in production, and only non-sensitive `openid`, `userinfo.email` and `drive.appdata` scopes are configured. The project billing page confirms **no billing account is linked**. No paid trial or subscription was activated. Stay within Google's no-cost Standard tier; quota failures must retain local work instead of enabling billing.
+
+`personal-storage.config.json` contains the public Google client ID and an empty Microsoft client ID. The production guard requires valid Google configuration and keeps Microsoft disabled. No client secret is used or stored. The instructions below document Google administration and the deferred Microsoft option. Real live consent, upload and separate-session recovery still need to be checked as part of deployment.
 
 ### Google
 
@@ -15,7 +17,7 @@ Students choose Google Drive or Microsoft OneDrive on `/account`. A supported ac
 
 Google Identity Services opens Google's account chooser from a student click. The browser confirms the verified account identity from Google's userinfo endpoint, then uses Drive's private `appDataFolder`. Access tokens expire; the UI asks the student to reconnect while retaining device copies.
 
-### Microsoft
+### Microsoft (deferred; not enabled in this release)
 
 1. Register an Atollingo SPA application in the site owner's Microsoft Entra tenant. Choose the intended audience including personal Microsoft accounts and work/school accounts if offered to those students.
 2. Add SPA redirect URIs `https://atollingo.com/storage-callback.html` and `https://www.atollingo.com/storage-callback.html`. The page runs only the official MSAL v5 redirect bridge; serve it without COOP headers that isolate it from the main tab.
