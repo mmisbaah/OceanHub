@@ -58,7 +58,7 @@ export default function ProfileSwitcher() {
         </>
       )}
       <button type="button" className={profiles.length ? 'add-learner' : 'add-learner primary'} onClick={() => dialog.current.showModal()} disabled={full} title={full ? 'Four learners is the limit for one browser' : undefined}>
-        <span aria-hidden="true">+</span> {profiles.length ? 'Learner' : <><span className="wide-only">Create a </span>{'profile'}</>}
+        <span aria-hidden="true">+</span> {profiles.length ? 'Learner' : <span><span className="wide-only">Create a </span>profile</span>}
       </button>
       <dialog ref={dialog} className="learner-dialog" aria-labelledby={ids.title} onClose={() => setError('')}>
         <h2 id={ids.title}>Add a learner</h2>

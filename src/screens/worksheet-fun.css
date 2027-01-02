@@ -1,0 +1,120 @@
+/* Kid-friendly worksheet view. Subject colours come from the hub theme (hub.css). */
+.fun-sheet { --tile: var(--math-tile, #0e7490); --wash: var(--math-wash, #e0f6fa); --text: var(--math-text, #0a4f61); border-radius: 24px; }
+.fun-english { --tile: var(--english-tile, #c2410c); --wash: var(--english-wash, #fff0e6); --text: var(--english-text, #8a2c05); }
+.fun-science { --tile: var(--science-tile, #047857); --wash: var(--science-wash, #e2f6ec); --text: var(--science-text, #065238); }
+
+.fun-sheet-head { display: flex; gap: 16px; align-items: center; padding: 16px 18px; margin-block-end: 14px; border-radius: 20px; background: var(--wash); }
+.fun-sheet-head h1 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+.fun-sheet-head p { margin: 4px 0 0; }
+.fun-sheet-head .eyebrow { color: var(--text); margin: 0; }
+.fun-sheet-emoji { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 18px; background: #fff; font-size: 2.2rem; box-shadow: 0 3px 0 #0000001a; }
+
+/* Stars fill as questions are answered, then show the score. */
+.fun-stars { display: flex; flex-wrap: wrap; gap: 4px; margin-block-end: 16px; font-size: 1.9rem; line-height: 1; }
+.fun-stars span { color: #d9e6ea; }
+.fun-stars span.is-on { color: #f2b705; text-shadow: 0 2px 0 #b98700; }
+
+.fun-passage blockquote { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+.fun-passage-title { margin: 0 0 6px; font-weight: 800; color: var(--text); }
+.fun-word-bank { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fun-word-bank > span:first-child { font-weight: 800; }
+.fun-word-bank .muted { flex-basis: 100%; margin: 0; }
+.fun-chip { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #fff; border: 2px solid var(--tile); color: var(--text); font-weight: 800; }
+
+/* Question cards */
+.worksheet-questions { display: grid; gap: 16px; }
+.fun-question { position: relative; margin: 0; padding: 18px 20px 20px; border: 3px solid #d4e9ee; border-radius: 22px; background: #fff; min-width: 0; }
+/* Floated so a long question sits inside the card instead of on its border. */
+.fun-question legend { float: left; float: inline-start; width: 100%; padding: 0; margin: 0 0 4px; display: flex; align-items: center; gap: 12px; font: 800 clamp(1.15rem, 2.6vw, 1.4rem)/1.35 "Baloo 2", "Nunito", sans-serif; color: var(--ink, #123e52); max-width: 100%; }
+.fun-question > legend + * { clear: both; }
+.fun-number { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--tile); color: #fff; font-size: 1.2rem; box-shadow: inset 0 -3px 0 #00000026; }
+.fun-question.is-answered { border-color: var(--tile); background: linear-gradient(180deg, #fff 60%, var(--wash)); }
+.fun-question.worksheet-correct { border-color: #15803d; background: #f0fdf4; }
+.fun-question.worksheet-correct .fun-number { background: #15803d; }
+.fun-question.worksheet-review { border-color: #c2410c; background: #fff7ed; }
+.fun-question.worksheet-review .fun-number { background: #c2410c; }
+
+.fun-cue { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; color: #35586a; font-weight: 700; }
+.fun-guide { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--wash); font-size: 1.3rem; flex: none; }
+.fun-equation { display: inline-block; margin: 0 0 10px; padding: 6px 18px; border-radius: 14px; background: var(--wash); color: var(--text); font: 800 clamp(1.6rem, 4vw, 2.1rem)/1.2 "Baloo 2", "Nunito", sans-serif; letter-spacing: .04em; }
+.fun-counters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1.6rem; line-height: 1.2; }
+.fun-counters b { font-size: 1.6rem; color: var(--text); }
+.fun-group { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px 8px; border-radius: 12px; background: #f6fbfc; border: 2px dashed #cfe3e8; max-width: 100%; }
+.fun-group .is-away { opacity: .35; text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: #c2410c; }
+
+/* Answers */
+.fun-small-label { display: block; font-weight: 800; color: #35586a; margin-block-end: 6px; }
+.fun-question .fun-answer input, .fun-question .fun-answer select, .fun-question .worksheet-words select { min-height: 56px; width: 100%; max-width: 24rem; padding: 8px 14px; border: 3px solid #bcd9e0; border-radius: 16px; font-size: 1.25rem; background: #fff; }
+.fun-question .fun-answer-number input { width: 9rem; max-width: 100%; text-align: center; font: 800 1.8rem/1 "Baloo 2", "Nunito", sans-serif; }
+.fun-answer input:focus-visible, .fun-answer select:focus-visible, .worksheet-words select:focus-visible { outline: 4px solid var(--tile); outline-offset: 2px; border-color: var(--tile); }
+.fun-answer input::placeholder { color: #8aa5ae; }
+.worksheet-words { display: flex; flex-wrap: wrap; gap: 10px; }
+.worksheet-words label { flex: 1 1 8rem; min-width: 0; }
+
+.fun-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 10px; }
+.fun-choices label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border: 3px solid #d4e9ee; border-radius: 18px; background: #fff; font-size: 1.15rem; font-weight: 700; cursor: pointer; }
+.fun-choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.fun-letter { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--wash); color: var(--text); font-weight: 900; }
+.fun-choices label:hover { border-color: var(--tile); }
+.fun-choices label.is-picked { border-color: var(--tile); background: var(--wash); }
+.fun-choices label.is-picked .fun-letter { background: var(--tile); color: #fff; }
+.fun-choices input:focus-visible + .fun-letter { outline: 4px solid var(--tile); outline-offset: 3px; }
+.fun-choices input:disabled ~ span { cursor: default; }
+
+.worksheet-feedback { margin: 14px 0 0; padding: 10px 14px; border-radius: 14px; background: #fff; font-size: 1.05rem; }
+.worksheet-correct .worksheet-feedback { color: #14532d; }
+.worksheet-review .worksheet-feedback { color: #7c2d12; }
+.fun-why { color: #35586a; }
+
+/* Score + actions */
+.fun-score { display: flex; align-items: center; gap: 16px; padding: 16px 20px; margin-block-end: 16px; border-radius: 20px; background: #fff8ea; border: 3px solid #f1dfb9; }
+.fun-score.is-perfect { background: #fff5cc; border-color: #f2b705; }
+.fun-score-emoji { font-size: 3rem; line-height: 1; }
+.fun-score p { margin: 0; }
+.fun-score-number { font: 800 1.6rem/1.2 "Baloo 2", "Nunito", sans-serif; }
+.worksheet-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 20px; }
+.worksheet-actions button { min-height: 52px; font-size: 1.1rem; border-radius: 16px; }
+.fun-check { font-size: 1.25rem !important; padding-inline: 28px !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fun-question, .fun-choices label { transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+  .fun-choices label:active { transform: scale(.97); }
+  .fun-stars span.is-on { animation: star-pop .35s ease; }
+  .fun-score { animation: score-in .4s ease; }
+  @keyframes star-pop { 0% { transform: scale(.4); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  @keyframes score-in { from { transform: translateY(8px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* High contrast */
+.high-contrast .fun-sheet-head, .high-contrast .fun-question, .high-contrast .fun-choices label, .high-contrast .fun-score,
+.high-contrast .fun-equation, .high-contrast .fun-group, .high-contrast .worksheet-feedback, .high-contrast .fun-sheet-emoji,
+.high-contrast .fun-guide, .high-contrast .fun-letter, .high-contrast .fun-chip { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+.high-contrast .fun-question legend, .high-contrast .fun-cue, .high-contrast .fun-small-label, .high-contrast .fun-why,
+.high-contrast .fun-sheet-head .eyebrow, .high-contrast .fun-passage-title, .high-contrast .fun-counters b { color: #fff !important; }
+.high-contrast .fun-number { background: #fff !important; color: #000 !important; }
+.high-contrast .fun-choices label.is-picked { outline: 4px solid #ffe08a; }
+.high-contrast .fun-stars span { color: #555; }
+.high-contrast .fun-stars span.is-on { color: #ffe08a; text-shadow: none; }
+.high-contrast .fun-answer input, .high-contrast .fun-answer select, .high-contrast .worksheet-words select { background: #000; color: #fff; border-color: #fff; }
+
+@media (max-width: 600px) {
+  .fun-sheet-head { padding: 12px 14px; gap: 12px; }
+  .fun-sheet-emoji { width: 52px; height: 52px; font-size: 1.8rem; }
+  .fun-question { padding: 14px 14px 16px; }
+  .fun-counters { font-size: 1.35rem; }
+  .worksheet-actions button { flex: 1 1 100%; }
+}
+
+@media print {
+  .fun-stars, .fun-cue, .fun-score, .worksheet-actions, .worksheet-result { display: none !important; }
+  .fun-question { break-inside: avoid; border: 2px solid #999; }
+  .fun-choices label { border: 2px solid #999; }
+  .fun-choices input { position: static; opacity: 1; width: auto; height: auto; }
+  .fun-letter { display: none; }
+}
+
+/* Grown-up storage panel sits under an open worksheet, not above it. */
+.fun-grownups { margin-block-start: 24px; }
+@media print { .fun-grownups { display: none; } }
+.high-contrast .worksheet-storage-callout { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+.high-contrast .worksheet-storage-callout .storage-free { background: #fff !important; color: #000 !important; }

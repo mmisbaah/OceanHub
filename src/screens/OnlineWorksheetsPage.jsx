@@ -5,26 +5,60 @@ import {onlineWorksheets,expandedWorksheets,legacyWorksheets} from '../data/onli
 import {getProfile} from '../utils/unifiedProgressTracker';
 import {personalStorageState,startPersonalStorage,subscribePersonalStorage,worksheetStorageOwner} from '../utils/personalStorage';
 import {answered,isCorrect,loadWorksheetBook,saveWorksheet,scoreWorksheet,validDraft} from '../utils/worksheetProgress';
+import {funFor,scoreMessage,CORRECT_CHEERS,RETRY_CHEERS,SUBJECT_EMOJI} from '../utils/worksheetFun';
 import './worksheet-expansion.css';
+import './worksheet-fun.css';
 
 function AnswerField({question:q,value,onChange,disabled}){
   if(q.type==='order')return <div className="worksheet-order">
-    <p>Word bank: {q.options.join(' · ')}</p>
-    <div className="worksheet-words">{q.answer.map((_,i)=><label key={i}>Word {i+1}
+    <p className="fun-word-bank"><span>Word bank:</span> {q.options.map((word,n)=><span className="fun-chip" key={n}>{word}</span>)}</p>
+    <div className="worksheet-words">{q.answer.map((_,i)=><label key={i}><span className="fun-small-label">Word {i+1}</span>
       <select disabled={disabled} value={value?.[i]||''} onChange={e=>{
         const next=Array.from({length:q.answer.length},(_,n)=>value?.[n]||'');
         next[i]=e.target.value;onChange(next);
-      }}><option value="">Choose word</option>{q.options.map((word,n)=><option key={n} value={word}>{word}</option>)}</select>
+      }}><option value="">Choose…</option>{q.options.map((word,n)=><option key={n} value={word}>{word}</option>)}</select>
     </label>)}</div>
   </div>;
-  if(q.type==='choice')return <div className="worksheet-choices">{q.options.map(option=><label key={option}>
-    <input type="radio" name={q.id} value={option} checked={value===option} disabled={disabled} onChange={()=>onChange(option)}/>{option}
+  if(q.type==='choice')return <div className="worksheet-choices fun-choices">{q.options.map((option,n)=><label key={option} className={value===option?'is-picked':''}>
+    <input type="radio" name={q.id} value={option} checked={value===option} disabled={disabled} onChange={()=>onChange(option)}/>
+    <span className="fun-letter" aria-hidden="true">{String.fromCharCode(65+n)}</span><span>{option}</span>
   </label>)}</div>;
-  if(q.type==='match')return <label>Your match<select disabled={disabled} value={value||''} onChange={e=>onChange(e.target.value)}>
-    <option value="">Choose a match</option>{q.options.map(option=><option key={option}>{option}</option>)}
+  if(q.type==='match')return <label className="fun-answer"><span className="fun-small-label">Your match</span><select disabled={disabled} value={value||''} onChange={e=>onChange(e.target.value)}>
+    <option value="">Choose a word…</option>{q.options.map(option=><option key={option}>{option}</option>)}
   </select></label>;
-  return <label>Your answer<input type="text" inputMode={q.type==='number'?'decimal':'text'} autoComplete="off" spellCheck={false}
-    maxLength={300} disabled={disabled} value={value||''} onChange={e=>onChange(e.target.value)}/></label>;
+  const isNumber=q.type==='number';
+  return <label className={`fun-answer ${isNumber?'fun-answer-number':''}`}><span className="fun-small-label">{isNumber?'Your answer':'Type your answer'}</span><input type="text" inputMode={isNumber?'decimal':'text'} autoComplete="off" spellCheck={false}
+    maxLength={300} disabled={disabled} value={value||''} placeholder={isNumber?'?':'Type here'} onChange={e=>onChange(e.target.value)}/></label>;
+}
+
+function Counters({visual}){
+  const dots=(n,key,crossFrom=Infinity)=><span className="fun-group" key={key}>{Array.from({length:n},(_,i)=><span key={i} className={i>=crossFrom?'is-away':''}>{visual.emoji}</span>)}</span>;
+  let body;
+  if(visual.kind==='add')body=<>{dots(visual.groups[0],'a')}<b aria-hidden="true">+</b>{dots(visual.groups[1],'b')}</>;
+  else if(visual.kind==='take')body=dots(visual.total,'t',visual.total-visual.away);
+  else body=visual.groups.map((n,i)=>dots(n,i));
+  return <div className="fun-counters" role="img" aria-label={visual.label}>{body}</div>;
+}
+
+function QuestionCard({sheet,q,i,value,onChange,checked}){
+  const fun=funFor(sheet,q,i),done=answered(q,value),right=checked&&isCorrect(q,value);
+  const state=checked?(right?'worksheet-correct':'worksheet-review'):(done?'is-answered':'');
+  return <fieldset className={`worksheet-question fun-question ${state}`}>
+    <legend><span className="fun-number" aria-hidden="true">{checked?(right?'✓':'!'):(done?'✓':i+1)}</span><span className="worksheet-sr">Question {i+1}. </span>{fun.story||q.prompt}</legend>
+    <p className="fun-cue" aria-hidden="true"><span className="fun-guide" title={fun.guide.name}>{fun.guide.emoji}</span>{fun.cue}</p>
+    {fun.equation&&<p className="fun-equation" aria-hidden="true">{fun.equation}</p>}
+    {fun.visual&&<Counters visual={fun.visual}/>}
+    <AnswerField question={q} value={value} onChange={onChange} disabled={checked}/>
+    {checked&&<p className="worksheet-feedback"><strong>{right?CORRECT_CHEERS[i%CORRECT_CHEERS.length]:RETRY_CHEERS[i%RETRY_CHEERS.length]}</strong> {right?'':q.explanation}{right&&q.explanation?<span className="fun-why"> {q.explanation}</span>:null}</p>}
+  </fieldset>;
+}
+
+function StarBar({done,total,checked,correct}){
+  const filled=checked?correct:done;
+  return <div className="fun-stars" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={filled}
+    aria-label={checked?`${correct} of ${total} correct`:`${done} of ${total} answered`}>
+    {Array.from({length:total},(_,i)=><span key={i} className={i<filled?'is-on':''} aria-hidden="true">★</span>)}
+  </div>;
 }
 
 export default function OnlineWorksheetsPage(){
@@ -90,21 +124,17 @@ export default function OnlineWorksheetsPage(){
   function change(q,value){persist({...answers,[q.id]:value});setNotice('');}
   function check(e){
     e.preventDefault();
-    if(attempted!==sheet.questions.length){setNotice('Answer every question before checking.');return;}
+    if(attempted!==sheet.questions.length){setNotice('Answer every question first, then check!');return;}
     persist(answers,true,true);
-    setNotice(correct===sheet.questions.length?'All correct! Choose another worksheet when you are ready.':'Good effort. Read the explanations, then retry the questions you missed.');
+    requestAnimationFrame(()=>document.querySelector('.fun-score')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'}));
+    setNotice(correct===sheet.questions.length?'All correct! 🎉':'Read the tips under each question, then try the tricky ones again.');
   }
   function retry(){
     const next=Object.fromEntries(sheet.questions.filter(q=>isCorrect(q,answers[q.id])).map(q=>[q.id,answers[q.id]]));
-    persist(next);setNotice('Correct answers are kept. Try the remaining questions again.');
+    persist(next);setNotice('Your right answers are kept. Have another go at the rest!');
   }
 
-  return <HubShell><div className="online-worksheets">
-    <header className="worksheet-intro">
-      <p className="eyebrow">YOUR ONLINE WORKSHEET ISLAND</p><h1>Fill it in. Find out. Grow.</h1>
-      <p>Grades 1–5 · {expandedWorksheets.length} full worksheets · Easy, Medium and Hard · 5–10 questions each</p>
-      <p><a className="primary" href="/worksheets/my">My Worksheets · Continue saved work →</a></p>
-      <p>Practising as <strong>{session.name}</strong> · {completedIn(expandedWorksheets)} full worksheets completed · {completedIn(legacyWorksheets)} earlier practices completed</p>
+  const storagePanel=<>
       <section className="worksheet-storage-callout" aria-labelledby="worksheet-storage-title">
         <span className="storage-free">Free with your Google account</span>
         <h2 id="worksheet-storage-title">Keep your answers on any device</h2>
@@ -113,33 +143,47 @@ export default function OnlineWorksheetsPage(){
         <p className="muted">Copying keeps your original browser progress. Only copy your own work. No subscription needed.</p>
       </section>
       {storageAccount.account&&<p role="status">{storageAccount.status} {storageAccount.error&&<a href="/account">Reconnect or retry storage sync.</a>}</p>}
+  </>;
+  return <HubShell><div className="online-worksheets">
+    {sheet&&storageError&&<p className="worksheet-warning" role="alert">{storageError}</p>}
+    {!sheet&&<header className="worksheet-intro">
+      <p className="eyebrow">YOUR ONLINE WORKSHEET ISLAND</p><h1>Fill it in. Find out. Grow.</h1>
+      <p>Grades 1–5 · {expandedWorksheets.length} full worksheets · Easy, Medium and Hard · 5–10 questions each</p>
+      <p><a className="primary" href="/worksheets/my">My Worksheets · Continue saved work →</a></p>
+      <p>Practising as <strong>{session.name}</strong> · {completedIn(expandedWorksheets)} full worksheets completed · {completedIn(legacyWorksheets)} earlier practices completed</p>
+      {storagePanel}
       {storageError&&<p className="worksheet-warning" role="alert">{storageError}</p>}
-    </header>
+    </header>}
     {!session.ready?<p role="status">Loading your worksheets…</p>:sheet?
       <section className="worksheet-workspace" aria-labelledby="worksheet-title">
         <div className="worksheet-tools"><button onClick={()=>open('')}>← All online worksheets</button><button onClick={()=>window.print()}>Print worksheet</button></div>
-        <div className="panel">
-          <p className="eyebrow">Grade {sheet.gradeLevel} · {sheet.subject} · {sheet.format} · {sheet.difficulty||'Earlier quick practice'}</p>
-          <h2 id="worksheet-title">{sheet.title}</h2>
-          <p>Answer all {sheet.questions.length} questions, then check your answers. You can leave and continue later once the saved message appears.</p>
-          {!sheet.difficulty&&<p className="worksheet-preserved">This is your original quick practice. Its questions and saved results are unchanged.</p>}
-          {sheet.passage&&<blockquote className="worksheet-passage">{sheet.passage}</blockquote>}
-          {sheet.wordBank&&<p className="worksheet-passage"><strong>Word bank:</strong> {sheet.wordBank.join(' · ')}. Use these words to answer the questions.</p>}
-          <form onSubmit={check}>
-            <div className="worksheet-questions">{sheet.questions.map((q,i)=><fieldset key={`${sheet.id}-${q.id}`} className={`worksheet-question ${checked?(isCorrect(q,answers[q.id])?'worksheet-correct':'worksheet-review'):''}`}>
-              <legend>{i+1}. {q.prompt}</legend>
-              <AnswerField question={q} value={answers[q.id]} onChange={value=>change(q,value)} disabled={checked}/>
-              {checked&&<p className="worksheet-feedback"><strong>{isCorrect(q,answers[q.id])?'Correct.':'Try again.'}</strong> {q.explanation}</p>}
-            </fieldset>)}</div>
-            <div className="worksheet-actions">
-              <button className="primary" type="submit" disabled={checked||attempted!==sheet.questions.length}>Check answers</button>
-              {checked&&correct<sheet.questions.length&&<button type="button" onClick={retry}>Retry mistakes</button>}
-              <button type="button" onClick={()=>persist(answers,checked)}>Save again</button>
+        <div className={`panel fun-sheet fun-${(sheet.subject||'').toLowerCase()}`}>
+          <header className="fun-sheet-head">
+            <span className="fun-sheet-emoji" aria-hidden="true">{SUBJECT_EMOJI[sheet.subject]||'✏️'}</span>
+            <div>
+              <p className="eyebrow">Grade {sheet.gradeLevel} · {sheet.subject} · {sheet.difficulty||'Quick practice'}</p>
+              <h1 id="worksheet-title">{sheet.title}</h1>
+              <p>{sheet.questions.length} questions · about {sheet.estimatedMinutes||sheet.questions.length+2} minutes. Answer them all, then tap <strong>Check my answers</strong>. Your work saves as you go.</p>
             </div>
-            <p className="worksheet-result" role="status">{checked?`${correct} of ${sheet.questions.length} correct`:`${attempted} of ${sheet.questions.length} answered`}{saveStatus?` · ${saveStatus}`:''}{notice?` ${notice}`:''}</p>
-            {draft?.attempts>0&&<p className="muted">Best result: {draft.best} of {sheet.questions.length} · Checks: {draft.attempts}</p>}
+          </header>
+          <StarBar done={attempted} total={sheet.questions.length} checked={checked} correct={correct}/>
+          {!sheet.difficulty&&<p className="worksheet-preserved">This is your original quick practice. Its questions and saved results are unchanged.</p>}
+          {sheet.passage&&<div className="worksheet-passage fun-passage"><p className="fun-passage-title"><span aria-hidden="true">📜</span> Read the story first</p><blockquote>{sheet.passage}</blockquote></div>}
+          {sheet.wordBank&&<div className="worksheet-passage fun-word-bank"><span>Word bank:</span> {sheet.wordBank.map(w=><span className="fun-chip" key={w}>{w}</span>)}<p className="muted">Use these words to answer the questions.</p></div>}
+          {checked&&(()=>{const m=scoreMessage(correct,sheet.questions.length);return <div className={`fun-score ${correct===sheet.questions.length?'is-perfect':''}`}><span className="fun-score-emoji" aria-hidden="true">{m.emoji}</span><div><p className="fun-score-number">{correct} of {sheet.questions.length} correct</p><p>{m.text}</p></div></div>;})()}
+          <form onSubmit={check}>
+            <div className="worksheet-questions">{sheet.questions.map((q,i)=><QuestionCard key={`${sheet.id}-${q.id}`} sheet={sheet} q={q} i={i} value={answers[q.id]} onChange={value=>change(q,value)} checked={checked}/>)}</div>
+            <div className="worksheet-actions">
+              <button className="primary fun-check" type="submit" disabled={checked||attempted!==sheet.questions.length}>Check my answers <span aria-hidden="true">✨</span></button>
+              {checked&&correct<sheet.questions.length&&<button type="button" className="primary" onClick={retry}>Try the tricky ones again <span aria-hidden="true">🔁</span></button>}
+              {checked&&correct===sheet.questions.length&&<button type="button" className="primary" onClick={()=>open('')}>Pick another worksheet <span aria-hidden="true">→</span></button>}
+              <button type="button" onClick={()=>persist(answers,checked)}>Save my work</button>
+            </div>
+            <p className="worksheet-result" role="status">{checked?`${correct} of ${sheet.questions.length} correct`:`${attempted} of ${sheet.questions.length} answered`}{!checked&&attempted<sheet.questions.length?` · ${sheet.questions.length-attempted} to go!`:''}{saveStatus?` · ${saveStatus}`:''}{notice?` ${notice}`:''}</p>
+            {draft?.attempts>0&&<p className="muted">Best so far: {draft.best} of {sheet.questions.length} ★ · Tries: {draft.attempts}</p>}
           </form>
         </div>
+        <aside className="fun-grownups" aria-label="For grown-ups: save progress">{storagePanel}</aside>
         <p className="worksheet-print-note">Name: ____________________ Date: ____________________</p>
         <p className="muted">Supplemental practice using the hub’s existing grades. Educator review pending.</p>
       </section>:<>
