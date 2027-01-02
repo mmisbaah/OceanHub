@@ -5,7 +5,6 @@ import {onlineWorksheets} from '../data/onlineWorksheets';
 import {getProfile} from '../utils/unifiedProgressTracker';
 import {loadWorksheetBook,validDraft,answered,scoreWorksheet} from '../utils/worksheetProgress';
 import {personalStorageState,startPersonalStorage,subscribePersonalStorage,worksheetStorageOwner} from '../utils/personalStorage';
-import './online-worksheets.css';
 import './my-worksheets.css';
 
 export default function MyWorksheetsPage(){

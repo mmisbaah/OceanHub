@@ -6,7 +6,6 @@ import {loadWorksheetBook} from '../utils/worksheetProgress';
 import {makeWorksheetTransfer} from '../utils/worksheetTransfer';
 import {personalStorageState,subscribePersonalStorage,startPersonalStorage,signInToStorage,signOutOfStorage,syncPersonalStorage,copyBrowserWorksheets,personalStorageBackup,worksheetStorageOwner} from '../utils/personalStorage';
 import {configuredProviders,prepareSignIn} from '../utils/personalStorageAuth';
-import './personal-storage.css';
 
 export default function PersonalStoragePage(){
   const [state,setState]=useState(personalStorageState),[providers,setProviders]=useState({}),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('');

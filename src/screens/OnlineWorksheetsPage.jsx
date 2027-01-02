@@ -5,9 +5,7 @@ import {onlineWorksheets,expandedWorksheets,legacyWorksheets} from '../data/onli
 import {getProfile} from '../utils/unifiedProgressTracker';
 import {personalStorageState,startPersonalStorage,subscribePersonalStorage,worksheetStorageOwner} from '../utils/personalStorage';
 import {answered,isCorrect,loadWorksheetBook,saveWorksheet,scoreWorksheet,validDraft} from '../utils/worksheetProgress';
-import './online-worksheets.css';
 import './worksheet-expansion.css';
-import './personal-storage.css';
 
 function AnswerField({question:q,value,onChange,disabled}){
   if(q.type==='order')return <div className="worksheet-order">
