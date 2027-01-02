@@ -14,7 +14,7 @@ export default function PersonalStoragePage(){
   const [returnTo,setReturnTo]=useState('/worksheets'),[copied,setCopied]=useState(false);
   useEffect(()=>{
     const target=new URLSearchParams(location.search).get('returnTo');
-    if(target&&/^\/worksheets(?:\?|$)/.test(target))setReturnTo(target);
+    if(target&&/^\/worksheets(?:\/my)?(?:\?|$)/.test(target))setReturnTo(target);
     const unsubscribe=subscribePersonalStorage(()=>setState(personalStorageState()));startPersonalStorage();setState(personalStorageState());
     for(const kind of ['google','microsoft'])if(configuredProviders()[kind])void prepareSignIn(kind).then(()=>setProviders(previous=>({...previous,[kind]:true}))).catch(error=>setError(error.message));
     try{const values=[{id:'guest',name:'Guest'},...getProfiles().map(p=>({id:p.studentId,name:p.displayName}))].map(p=>({...p,count:Object.keys(loadWorksheetBook(localStorage,p.id)).length}));setLearners(values);setSelected(getProfile()?.studentId||'guest');}catch{setError('Existing browser work could not be read. It has not been changed.');}
