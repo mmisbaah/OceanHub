@@ -3,6 +3,7 @@ import {useEffect,useState} from 'react';
 import HubShell from '../components/HubShell';
 import {onlineWorksheets,expandedWorksheets,legacyWorksheets} from '../data/onlineWorksheets';
 import {getProfile} from '../utils/unifiedProgressTracker';
+import {personalStorageState,startPersonalStorage,subscribePersonalStorage,worksheetStorageOwner} from '../utils/personalStorage';
 import {answered,isCorrect,loadWorksheetBook,saveWorksheet,scoreWorksheet,validDraft} from '../utils/worksheetProgress';
 import './online-worksheets.css';
 import './worksheet-expansion.css';
@@ -33,23 +34,25 @@ export default function OnlineWorksheetsPage(){
   const [grade,setGrade]=useState(''),[subject,setSubject]=useState(''),[format,setFormat]=useState('');
   const [difficulty,setDifficulty]=useState(''),[query,setQuery]=useState('');
   const [notice,setNotice]=useState(''),[storageError,setStorageError]=useState(''),[saveStatus,setSaveStatus]=useState('');
+  const [storageAccount,setStorageAccount]=useState(personalStorageState);
 
   useEffect(()=>{
     function refresh(){
       let profile=null,book={};
       try{profile=getProfile();}catch{/* Guest practice remains available without profile storage. */}
-      try{book=loadWorksheetBook(localStorage,profile?.studentId||'guest');setStorageError('');}
+      try{book=loadWorksheetBook(localStorage,worksheetStorageOwner(profile));setStorageError('');}
       catch{setStorageError('Saved work could not be loaded. You can practise, but keep this page open until browser storage is available.');}
-      setSession({ready:true,learner:profile?.studentId||'guest',name:profile?.displayName||'Guest',book});
+      setSession({ready:true,learner:worksheetStorageOwner(profile),name:personalStorageState().account?'My storage account':profile?.displayName||'Guest',book});
       setSaveStatus('');setNotice('');
     }
-    refresh();
+    startPersonalStorage();refresh();
+    const unsubscribe=subscribePersonalStorage(()=>setStorageAccount(personalStorageState()));
     const q=new URLSearchParams(location.search),initial=onlineWorksheets.find(w=>w.id===q.get('sheet'));
     setSelected(initial?.id||'');
     setCollection(initial&&!initial.difficulty?'earlier':'full');
     setGrade(['1','2','3','4','5'].includes(q.get('grade'))?q.get('grade'):'');
-    window.addEventListener('atollingo-change',refresh);window.addEventListener('storage',refresh);
-    return()=>{window.removeEventListener('atollingo-change',refresh);window.removeEventListener('storage',refresh);};
+    window.addEventListener('atollingo-change',refresh);window.addEventListener('storage',refresh);window.addEventListener('atollingo-storage-account-change',refresh);
+    return()=>{unsubscribe();window.removeEventListener('atollingo-change',refresh);window.removeEventListener('storage',refresh);window.removeEventListener('atollingo-storage-account-change',refresh);};
   },[]);
 
   const sheet=onlineWorksheets.find(w=>w.id===selected);
@@ -100,7 +103,8 @@ export default function OnlineWorksheetsPage(){
       <p className="eyebrow">YOUR ONLINE WORKSHEET ISLAND</p><h1>Fill it in. Find out. Grow.</h1>
       <p>Grades 1–5 · {expandedWorksheets.length} full worksheets · Easy, Medium and Hard · 5–10 questions each</p>
       <p>Practising as <strong>{session.name}</strong> · {completedIn(expandedWorksheets)} full worksheets completed · {completedIn(legacyWorksheets)} earlier practices completed</p>
-      <p className="muted">Progress stays in this browser on this device. Choose a learner in the header to keep each child’s answers separate. Guest work stays under Guest.</p>
+      <p className="muted">{storageAccount.account?'Worksheet progress saves on this device and syncs to your own connected storage.':'Progress saves in this browser. Connect your own Google Drive or OneDrive to continue on other devices. Guest work stays under Guest.'} <a href="/account">{storageAccount.account?'Manage my storage':'Student sign in'}</a></p>
+      {storageAccount.account&&<p role="status">{storageAccount.status} {storageAccount.error&&<a href="/account">Reconnect or retry storage sync.</a>}</p>}
       {storageError&&<p className="worksheet-warning" role="alert">{storageError}</p>}
     </header>
     {!session.ready?<p role="status">Loading your worksheets…</p>:sheet?

@@ -27,6 +27,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node --test tests/*.test.mjs
+      - name: Check personal-storage OAuth configuration
+        if: github.event_name != 'pull_request'
+        run: node scripts/check-storage-config.mjs
       - name: Deploy Worker
         if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
