@@ -9,7 +9,7 @@ import {funFor,scoreMessage,CORRECT_CHEERS,RETRY_CHEERS,SUBJECT_EMOJI} from '../
 import './worksheet-expansion.css';
 import './worksheet-fun.css';
 
-function AnswerField({question:q,value,onChange,disabled}){
+function AnswerField({question:q,value,onChange,disabled,pictures}){
   if(q.type==='order')return <div className="worksheet-order">
     <p className="fun-word-bank"><span>Word bank:</span> {q.options.map((word,n)=><span className="fun-chip" key={n}>{word}</span>)}</p>
     <div className="worksheet-words">{q.answer.map((_,i)=><label key={i}><span className="fun-small-label">Word {i+1}</span>
@@ -21,7 +21,7 @@ function AnswerField({question:q,value,onChange,disabled}){
   </div>;
   if(q.type==='choice')return <div className="worksheet-choices fun-choices">{q.options.map((option,n)=><label key={option} className={value===option?'is-picked':''}>
     <input type="radio" name={q.id} value={option} checked={value===option} disabled={disabled} onChange={()=>onChange(option)}/>
-    <span className="fun-letter" aria-hidden="true">{String.fromCharCode(65+n)}</span><span>{option}</span>
+    <span className="fun-letter" aria-hidden="true">{String.fromCharCode(65+n)}</span>{pictures&&<span className="fun-option-pic" aria-hidden="true">{pictures[n]}</span>}<span>{option}</span>
   </label>)}</div>;
   if(q.type==='match')return <label className="fun-answer"><span className="fun-small-label">Your match</span><select disabled={disabled} value={value||''} onChange={e=>onChange(e.target.value)}>
     <option value="">Choose a word…</option>{q.options.map(option=><option key={option}>{option}</option>)}
@@ -45,10 +45,10 @@ function QuestionCard({sheet,q,i,value,onChange,checked}){
   const state=checked?(right?'worksheet-correct':'worksheet-review'):(done?'is-answered':'');
   return <fieldset className={`worksheet-question fun-question ${state}`}>
     <legend><span className="fun-number" aria-hidden="true">{checked?(right?'✓':'!'):(done?'✓':i+1)}</span><span className="worksheet-sr">Question {i+1}. </span>{fun.story||q.prompt}</legend>
-    <p className="fun-cue" aria-hidden="true"><span className="fun-guide" title={fun.guide.name}>{fun.guide.emoji}</span>{fun.cue}</p>
+    <p className="fun-cue" aria-hidden="true"><span className="fun-guide">{fun.picture.emoji}</span>{fun.cue}</p>
     {fun.equation&&<p className="fun-equation" aria-hidden="true">{fun.equation}</p>}
     {fun.visual&&<Counters visual={fun.visual}/>}
-    <AnswerField question={q} value={value} onChange={onChange} disabled={checked}/>
+    <AnswerField question={q} value={value} onChange={onChange} disabled={checked} pictures={fun.choicePictures}/>
     {checked&&<p className="worksheet-feedback"><strong>{right?CORRECT_CHEERS[i%CORRECT_CHEERS.length]:RETRY_CHEERS[i%RETRY_CHEERS.length]}</strong> {right?'':q.explanation}{right&&q.explanation?<span className="fun-why"> {q.explanation}</span>:null}</p>}
   </fieldset>;
 }
