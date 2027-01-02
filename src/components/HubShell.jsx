@@ -48,6 +48,7 @@ export default function HubShell({ children }) {
           <a href="/parent">For parents</a>
           <a href="/teacher">For teachers</a>
           <a href="/worksheets">Online worksheets</a>
+          <a href="/worksheets/my">My Worksheets</a>
           <a href="/about-our-content">Our content &amp; privacy</a>
           <a href="/#apps">Explore all apps</a>
         </nav>

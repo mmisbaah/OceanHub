@@ -38,6 +38,7 @@ export default function SettingsDrawer() {
               <li><a href="/parent">For parents</a></li>
               <li><a href="/teacher">For teachers</a></li>
               <li><a href="/worksheets">Online worksheets</a></li>
+              <li><a href="/worksheets/my">My Worksheets · saved work</a></li>
               <li><a href="/diagnostic">Find a starting level</a></li>
               <li><PersonalStorageLink /></li>
               <li><a href="/about-our-content">Our content &amp; privacy</a></li>
