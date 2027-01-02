@@ -1,0 +1,259 @@
+/* Atollingo hub theme: lagoon blues, sandy surfaces, subject colours.
+   All text/background pairs below meet WCAG AA (4.5:1) in normal mode. */
+:root {
+  --lagoon-ink: #0b3a4f;
+  --lagoon-deep: #0a5d6e;
+  --lagoon-sky: #e4f7fd;
+  --sand: #fff8ea;
+  --sand-edge: #f1dfb9;
+  --card: #ffffff;
+  --card-edge: #d4e9ee;
+  --shadow: 0 2px 0 #0b3a4f14, 0 10px 24px #0b3a4f12;
+  --radius: 20px;
+
+  /* Subject colours: tile (white glyph on top), wash (card tint), text (on wash). */
+  --math-tile: #0e7490; --math-wash: #e0f6fa; --math-text: #0a4f61;
+  --science-tile: #047857; --science-wash: #e2f6ec; --science-text: #065238;
+  --english-tile: #c2410c; --english-wash: #fff0e6; --english-text: #8a2c05;
+  --arabic-tile: #4338ca; --arabic-wash: #fff5d3; --arabic-text: #3730a3; --arabic-accent: #e0a400;
+  --creative-tile: #a21caf; --creative-wash: #fbeefc; --creative-text: #7e1589;
+}
+
+body { background: linear-gradient(180deg, var(--lagoon-sky) 0, #f1fbf8 420px, var(--sand) 100%); min-height: 100vh; }
+
+/* ---------- Header ---------- */
+.hub-header {
+  max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  background: #ffffffd9; border-end-start-radius: 24px; border-end-end-radius: 24px;
+  box-shadow: 0 2px 0 #0b3a4f0d;
+}
+.hub-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.5rem; color: var(--lagoon-ink); text-decoration: none; min-height: 44px; }
+.hub-brand svg { width: 36px; height: 36px; }
+.kid-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-inline-end: auto; }
+.kid-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  font-weight: 800; color: var(--lagoon-deep); text-decoration: none;
+}
+.kid-nav a:hover { background: var(--math-wash); }
+.header-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.learner-switcher { display: flex; align-items: center; gap: 8px; }
+.header-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--ring, #e0f6fa); box-shadow: 0 0 0 3px var(--ring, #bfe6ef); }
+.learner-select, .add-learner, .settings-button { min-height: 44px; border-radius: 14px; }
+.learner-select { font-weight: 800; max-width: 11rem; }
+.add-learner { font-weight: 800; }
+.settings-button { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; background: var(--sand); border: 1px solid var(--sand-edge); color: var(--lagoon-ink); }
+.settings-button svg { width: 22px; height: 22px; }
+
+/* ---------- Main + footer ---------- */
+.hub-main { max-width: 1240px; margin: 0 auto; padding: 16px 24px 56px; }
+.hub-footer { padding: 24px; text-align: center; border-top: 1px solid var(--sand-edge); background: var(--sand); }
+.hub-footer p { margin: 0 0 8px; }
+.hub-footer nav { justify-content: center; gap: 8px 20px; }
+.hub-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Resume bar ---------- */
+.resume-bar {
+  display: flex; align-items: center; gap: 16px; margin-block-end: 16px; padding: 12px 20px;
+  border-radius: var(--radius); background: var(--card); border: 2px solid var(--subject-tile);
+  box-shadow: var(--shadow); text-decoration: none; color: var(--lagoon-ink);
+}
+.resume-text { display: grid; }
+.resume-hello { font-weight: 700; }
+.resume-action { font: 800 1.25rem/1.3 "Baloo 2", "Nunito", sans-serif; color: var(--subject-text); }
+
+/* ---------- Greeting ---------- */
+.island-launcher { margin-block-end: 28px; }
+.island-welcome {
+  position: relative; isolation: isolate; overflow: hidden; min-height: 150px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 28px; margin-block-end: 18px; border-radius: 28px; border: 3px solid #fff;
+  background: #c9f4fc url('/assets/apps/beach.webp') center 60% / cover; box-shadow: var(--shadow);
+}
+.island-welcome::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #f4fdfff5 0, #effcffe6 45%, #e6fbff33 80%); }
+[dir=rtl] .island-welcome::before { background: linear-gradient(270deg, #f4fdfff5 0, #effcffe6 45%, #e6fbff33 80%); }
+.island-welcome h1 { font: 800 clamp(1.9rem, 4vw, 3rem)/1.05 "Baloo 2", "Nunito", sans-serif; color: var(--lagoon-ink); margin: 0 0 6px; letter-spacing: -.02em; }
+.island-welcome h1 em { font-style: normal; color: var(--math-tile); }
+.island-welcome p { margin: 0; font-weight: 700; color: #1d4a5c; }
+.island-greeter { width: 120px; height: 120px; object-fit: contain; flex: none; filter: drop-shadow(0 6px 4px #00698233); }
+
+/* ---------- Filter pills ---------- */
+.adventure-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-block-end: 6px; }
+.adventure-filters button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 20px;
+  border-radius: 999px; border: 2px solid var(--card-edge); background: var(--card);
+  font-weight: 800; color: var(--lagoon-ink);
+}
+.adventure-filters button[aria-pressed=true] { background: var(--lagoon-deep); border-color: var(--lagoon-deep); color: #fff; box-shadow: 0 3px 0 #06394a; }
+.pill-icon { width: 22px; height: 22px; stroke-width: 3.5; }
+.adventure-count { font-size: .95rem; color: #3c5d69; margin: 0 0 14px; }
+
+/* ---------- App cards ---------- */
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.subject-mathematics { --subject-tile: var(--math-tile); --subject-wash: var(--math-wash); --subject-text: var(--math-text); }
+.subject-science { --subject-tile: var(--science-tile); --subject-wash: var(--science-wash); --subject-text: var(--science-text); }
+.subject-english { --subject-tile: var(--english-tile); --subject-wash: var(--english-wash); --subject-text: var(--english-text); }
+.subject-arabic { --subject-tile: var(--arabic-tile); --subject-wash: var(--arabic-wash); --subject-text: var(--arabic-text); }
+.subject-creative { --subject-tile: var(--creative-tile); --subject-wash: var(--creative-wash); --subject-text: var(--creative-text); }
+
+.app-card {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start;
+  padding: 16px; min-height: 44px; border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--card) 55%, var(--subject-wash));
+  border: 2px solid var(--card-edge); box-shadow: var(--shadow);
+  color: var(--lagoon-ink); text-decoration: none;
+}
+.app-card:hover { border-color: var(--subject-tile); }
+.app-card:focus-visible { outline: 4px solid var(--subject-tile); outline-offset: 3px; }
+.app-tile {
+  display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px;
+  background: var(--subject-tile); color: #fff; box-shadow: inset 0 -5px 0 #00000026;
+}
+.app-tile.small { width: 56px; height: 56px; border-radius: 16px; flex: none; }
+.subject-arabic .app-tile { box-shadow: inset 0 -5px 0 #00000026, 0 0 0 3px var(--arabic-accent); }
+.app-icon { width: 60%; height: 60%; }
+.app-body { display: grid; gap: 6px; min-width: 0; }
+.app-title { font: 800 1.2rem/1.2 "Baloo 2", "Nunito", sans-serif; overflow-wrap: anywhere; }
+.app-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; line-height: 1.6; }
+.badge-subject { background: var(--subject-wash); color: var(--subject-text); border: 1px solid var(--subject-tile); }
+.badge-type { background: #eef3f5; color: #29434d; }
+.badge-grade { background: var(--sand); color: #6b4608; border: 1px solid var(--sand-edge); }
+.subject-shape { width: 12px; height: 12px; color: var(--subject-tile); flex: none; }
+.app-description { font-size: .95rem; line-height: 1.45; color: #2a4d5a; }
+.app-open { font-weight: 800; color: var(--subject-text); }
+.dir-arrow { display: inline-block; }
+[dir=rtl] .dir-arrow { transform: scaleX(-1); }
+/* English UI text inside an RTL page: detect each line's direction from its own
+   words so "Hi, Amina!" keeps its punctuation, while staying right-aligned. */
+[dir=rtl] :is(.hub-main, .hub-header, .settings-drawer) :is(h1, h2, h3, p, .app-title, .app-description, .resume-hello, .resume-action) { unicode-bidi: plaintext; text-align: right; }
+
+.empty-adventures { padding: 28px; text-align: center; border-radius: var(--radius); background: var(--card); border: 2px dashed var(--card-edge); }
+
+/* ---------- Profile callout (replaces the old inline form) ---------- */
+.profile-callout {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-block: 8px 28px; padding: 18px 22px;
+  border-radius: var(--radius); background: var(--sand); border: 2px solid var(--sand-edge); box-shadow: var(--shadow);
+}
+.profile-callout img { border-radius: 50%; background: #9fd3f2; }
+.profile-callout div { flex: 1 1 240px; }
+.profile-callout h2 { font-size: 1.3rem; margin: 0; }
+.profile-callout p { margin: 0; }
+.welcome-title { font: 800 clamp(1.7rem, 3.2vw, 2.6rem)/1.1 "Baloo 2", "Nunito", sans-serif; margin-bottom: 12px; }
+
+/* ---------- Dialogs ---------- */
+.learner-dialog { width: min(640px, 94vw); }
+.learner-form { display: grid; gap: 10px; }
+.learner-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.learner-form-row > div { display: grid; gap: 6px; }
+.learner-form input, .learner-form select { min-height: 44px; width: 100%; }
+.learner-avatar-picker { border: 0; padding: 0; margin: 6px 0 0; min-width: 0; }
+.learner-avatar-picker legend { font-weight: 800; margin-bottom: 8px; }
+.avatar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.avatar-option { position: relative; cursor: pointer; display: block; }
+.avatar-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.avatar-option img { display: block; width: 100%; max-width: 72px; aspect-ratio: 1; margin-inline: auto; border-radius: 50%; object-fit: cover; background: var(--ring); border: 3px solid transparent; }
+.avatar-option input:checked + img { border-color: var(--lagoon-deep); box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--lagoon-deep); }
+.avatar-option input:focus-visible + img { outline: 3px solid #ad421e; outline-offset: 4px; }
+
+.settings-drawer {
+  margin: 0; margin-inline-start: auto; padding: 0; height: 100%; max-height: 100%;
+  width: min(440px, 100vw); max-width: 100vw; border: 0; border-radius: 0;
+  border-start-start-radius: 24px; border-end-start-radius: 24px;
+}
+[dir=rtl] .settings-drawer { border-radius: 0; border-start-end-radius: 24px; border-end-end-radius: 24px; }
+.drawer-inner { padding: 20px 24px 32px; display: grid; gap: 22px; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.drawer-head h2 { margin: 0; }
+.drawer-close { min-width: 44px; min-height: 44px; font-size: 1.6rem; line-height: 1; padding: 0; }
+.settings-drawer h3 { margin-bottom: 10px; }
+.drawer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.drawer-links a { display: flex; align-items: center; min-height: 44px; font-weight: 700; }
+.reading-controls { display: grid; gap: 12px; }
+.reading-controls .control { display: grid; gap: 6px; }
+.reading-controls .control label { font-weight: 800; }
+.reading-controls .control-check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.reading-controls select, .reading-controls button { min-height: 44px; }
+.backup-controls { display: grid; gap: 10px; }
+.backup-controls h3, .backup-controls p { margin: 0; }
+.backup-controls button, .file-button { min-height: 44px; }
+.file-button {
+  display: inline-flex; align-items: center; justify-self: start; padding: 10px 16px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--paper); font-weight: 400; cursor: pointer;
+}
+.file-input:focus-visible + .file-button { outline: 3px solid #ad421e; outline-offset: 4px; }
+.import-area, .paste-form { display: grid; gap: 8px; }
+.backup-code, .paste-form textarea { width: 100%; font: .8rem/1.4 ui-monospace, monospace; }
+.paste-form button { justify-self: start; }
+
+/* ---------- Motion (only when the user hasn't asked to reduce it) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .app-card, .resume-bar, .adventure-filters button { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease; }
+  .app-card:hover, .resume-bar:hover { transform: translateY(-3px); box-shadow: 0 4px 0 #0b3a4f1c, 0 16px 28px #0b3a4f1c; }
+  .app-card:active, .resume-bar:active, .adventure-filters button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b3a4f1c; }
+  .app-grid { animation: grid-in .25s ease both; }
+  @keyframes grid-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .settings-drawer[open] { animation: drawer-in .2s ease both; }
+  @keyframes drawer-in { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+  [dir=rtl] .settings-drawer[open] { animation-name: drawer-in-rtl; }
+  @keyframes drawer-in-rtl { from { transform: translateX(-24px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+
+/* ---------- High contrast ---------- */
+.high-contrast {
+  --card: #071820; --card-edge: #ffffff; --sand: #0d2530; --sand-edge: #ffffff; --lagoon-sky: #000; --shadow: none;
+  --math-wash: #000; --science-wash: #000; --english-wash: #000; --arabic-wash: #000; --creative-wash: #000;
+  --math-text: #9eefff; --science-text: #9dffcf; --english-text: #ffc7a3; --arabic-text: #ffe08a; --creative-text: #ffb8ff;
+}
+.high-contrast body { background: #000; }
+.high-contrast .hub-header { background: #000; border-bottom: 2px solid #fff; }
+.high-contrast .hub-brand, .high-contrast .kid-nav a, .high-contrast .app-card, .high-contrast .resume-bar,
+.high-contrast .island-welcome p, .high-contrast .app-description, .high-contrast .adventure-count,
+.high-contrast .settings-button, .high-contrast .adventure-filters button { color: #fff; }
+.high-contrast .island-welcome { background: #000; border-color: #fff; }
+.high-contrast .island-welcome::before { display: none; }
+.high-contrast .island-welcome h1, .high-contrast .island-welcome h1 em { color: #fff; }
+.high-contrast .app-card { background: #000; }
+.high-contrast .app-tile { border: 2px solid #fff; }
+.high-contrast .badge-type, .high-contrast .badge-grade { background: #000; color: #fff; border: 1px solid #fff; }
+.high-contrast .adventure-filters button { background: #000; border-color: #fff; }
+.high-contrast .adventure-filters button[aria-pressed=true] { background: #fff; color: #000; }
+.high-contrast .kid-nav a:hover { background: #163340; }
+
+.high-contrast .worksheet-spotlight { background: #000; border-color: #fff; }
+.high-contrast .profile-callout { background: #000; border-color: #fff; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .hub-header { padding: 10px 16px; }
+  .settings-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .settings-button { padding-inline: 12px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  .hub-main { padding-inline: 14px; }
+  .hub-brand span { font-size: 1.3rem; }
+  .kid-nav { order: 3; width: 100%; margin: 0; }
+  .kid-nav a { flex: 1; justify-content: center; background: var(--math-wash); }
+  .header-tools { margin-inline-start: auto; gap: 6px; min-width: 0; max-width: 100%; justify-content: flex-end; }
+  .learner-switcher { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .learner-select { max-width: min(8.5rem, 100%); }
+  .wide-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .add-learner { padding-inline: 12px; }
+  .hub-main { padding-block-start: 10px; }
+  .island-welcome { padding: 14px 16px; min-height: 0; margin-block-end: 12px; }
+  .island-welcome h1 { font-size: 1.75rem; }
+  .island-greeter { width: 76px; height: 76px; }
+  .adventure-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adventure-filters button { justify-content: center; padding-inline: 10px; min-height: 46px; }
+  .app-card { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 12px 14px; }
+  .app-body { gap: 4px; }
+  .app-badges { gap: 4px; }
+  .badge { font-size: .72rem; padding: 1px 7px; gap: 4px; }
+  .app-description { font-size: .9rem; line-height: 1.35; }
+  .app-grid { gap: 12px; }
+  .app-tile { width: 56px; height: 56px; border-radius: 16px; }
+  .learner-form-row { grid-template-columns: 1fr; }
+  .avatar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

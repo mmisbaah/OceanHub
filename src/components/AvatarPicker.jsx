@@ -1,2 +1,20 @@
 'use client';
-export default function AvatarPicker(){return <fieldset className="learner-avatar-picker"><legend>Choose your avatar</legend><div>{Array.from({length:18},(_,i)=>{const id='avatar-'+String(i+1).padStart(2,'0');return <label key={id}><input type="radio" name="avatar" value={id} defaultChecked={i===0}/><img src={'/assets/avatars/'+id+'.png'} alt={'Student avatar '+(i+1)}/></label>})}</div></fieldset>}
+import { useId } from 'react';
+import { AVATARS } from '../data/avatars';
+
+export default function AvatarPicker({ defaultValue = 'avatar-01' }) {
+  const legendId = useId();
+  return (
+    <fieldset className="learner-avatar-picker" aria-labelledby={legendId}>
+      <legend id={legendId}>Choose your avatar</legend>
+      <div className="avatar-grid">
+        {AVATARS.map(avatar => (
+          <label key={avatar.id} className="avatar-option" style={{ '--ring': avatar.ring }} title={avatar.name}>
+            <input type="radio" name="avatar" value={avatar.id} defaultChecked={avatar.id === defaultValue} aria-label={avatar.name} />
+            <img src={`/assets/avatars/${avatar.id}.png`} alt={avatar.name} width="72" height="72" loading="lazy" decoding="async" />
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}

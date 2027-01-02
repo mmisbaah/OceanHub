@@ -1,4 +1,40 @@
 'use client';
-import {useEffect,useState} from 'react';
-import {readLocal,writeLocal} from '../utils/unifiedProgressTracker';
-export default function AccessibilityControls(){const [settings,setSettings]=useState({size:16,contrast:false,direction:'ltr'}),[message,setMessage]=useState('');function apply(s){document.documentElement.style.setProperty('--base-size',`${s.size}px`);document.documentElement.classList.toggle('high-contrast',s.contrast);document.documentElement.dir=s.direction}useEffect(()=>{const s=readLocal('atollingo_accessibility',null);if(s&&[16,18,20,24,32].includes(s.size)&&['ltr','rtl'].includes(s.direction)){setSettings(s);apply(s)}},[]);function change(s){setSettings(s);apply(s);try{writeLocal('atollingo_accessibility',s)}catch{setMessage('These choices apply now but could not be saved.')}}return <details className="accessibility"><summary>Reading & accessibility</summary><div className="row"><label>Text size<select value={settings.size} onChange={e=>change({...settings,size:Number(e.target.value)})}>{[16,18,20,24,32].map(s=><option value={s} key={s}>{Math.round(s/16*100)}%</option>)}</select></label><label className="row"><input type="checkbox" checked={settings.contrast} onChange={e=>change({...settings,contrast:e.target.checked})}/>High contrast</label><label>Reading direction<select value={settings.direction} onChange={e=>change({...settings,direction:e.target.value})}><option value="ltr">Left to right</option><option value="rtl">Right to left · العربية · ދިވެހި</option></select></label><button onClick={()=>change({size:16,contrast:false,direction:'ltr'})}>Reset reading settings</button></div>{message&&<p role="status">{message}</p>}</details>}
+import { useId, useState } from 'react';
+import { useReadingSettings } from './useHubState';
+import { saveReadingSettings, TEXT_SIZES, DEFAULT_READING, textPercent } from '../utils/appLinks';
+
+// Reading controls. Rendered inside the settings drawer; settings are applied
+// site-wide by HubShell, so this component only edits them.
+export default function AccessibilityControls() {
+  const settings = useReadingSettings();
+  const [message, setMessage] = useState('');
+  const ids = { size: useId(), contrast: useId(), dir: useId() };
+
+  function change(next) {
+    setMessage(saveReadingSettings(next) ? '' : 'These choices apply now but could not be saved in this browser.');
+  }
+
+  return (
+    <div className="reading-controls">
+      <div className="control">
+        <label htmlFor={ids.size}>Text size</label>
+        <select id={ids.size} value={settings.size} onChange={e => change({ ...settings, size: Number(e.target.value) })}>
+          {TEXT_SIZES.map(s => <option value={s} key={s}>{textPercent(s)}%</option>)}
+        </select>
+      </div>
+      <div className="control control-check">
+        <input id={ids.contrast} type="checkbox" checked={settings.contrast} onChange={e => change({ ...settings, contrast: e.target.checked })} />
+        <label htmlFor={ids.contrast}>High contrast</label>
+      </div>
+      <div className="control">
+        <label htmlFor={ids.dir}>Reading direction</label>
+        <select id={ids.dir} value={settings.direction} onChange={e => change({ ...settings, direction: e.target.value })}>
+          <option value="ltr">Left to right · English</option>
+          <option value="rtl">Right to left · العربية · ދިވެހި</option>
+        </select>
+      </div>
+      <button type="button" onClick={() => change({ ...DEFAULT_READING })}>Reset reading settings</button>
+      {message && <p role="status">{message}</p>}
+    </div>
+  );
+}

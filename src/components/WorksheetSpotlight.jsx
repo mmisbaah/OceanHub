@@ -4,7 +4,6 @@ import {getProfile} from '../utils/unifiedProgressTracker';
 import {worksheetStorageOwner,startPersonalStorage} from '../utils/personalStorage';
 import {loadWorksheetBook,validDraft} from '../utils/worksheetProgress';
 import {onlineWorksheets,expandedWorksheets,legacyWorksheets} from '../data/onlineWorksheets';
-import '../screens/online-worksheets.css';
 export default function WorksheetSpotlight(){
   const [recent,setRecent]=useState(null);
   useEffect(()=>{function refresh(){try{const book=loadWorksheetBook(localStorage,worksheetStorageOwner(getProfile()));const sheet=onlineWorksheets.filter(w=>validDraft(w,book[w.id])).sort((a,b)=>String(book[b.id].updatedAt).localeCompare(String(book[a.id].updatedAt)))[0];setRecent(sheet||null);}catch{setRecent(null);}}startPersonalStorage();refresh();window.addEventListener('atollingo-storage-account-change',refresh);window.addEventListener('atollingo-change',refresh);window.addEventListener('storage',refresh);return()=>{window.removeEventListener('atollingo-storage-account-change',refresh);window.removeEventListener('atollingo-change',refresh);window.removeEventListener('storage',refresh);};},[]);
