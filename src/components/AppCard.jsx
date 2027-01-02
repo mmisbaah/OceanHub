@@ -1,5 +1,5 @@
 'use client';
-import AppIcon, { SubjectShape } from './AppIcon';
+import { SubjectShape } from './AppIcon';
 import { SUBJECTS, CONTENT_TYPES, gradeLabel } from '../data/appCatalog';
 import { recordLastApp } from '../utils/appLinks';
 
@@ -9,7 +9,7 @@ export default function AppCard({ app, href, studentId }) {
   const remember = () => recordLastApp(studentId, app.id);
   return (
     <a className={`app-card subject-${app.subject}`} href={href} onClick={remember} onAuxClick={remember}>
-      <span className="app-tile"><AppIcon name={app.icon} /></span>
+      <span className="app-tile"><img src={app.image} alt="" width="84" height="84" loading="lazy" decoding="async" /></span>
       <span className="app-body">
         <span className="app-title">{app.name}</span>
         <span className="app-badges">

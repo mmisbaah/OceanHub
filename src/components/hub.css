@@ -77,16 +77,25 @@ body { background: linear-gradient(180deg, var(--lagoon-sky) 0, #f1fbf8 420px, v
 .island-welcome p { margin: 0; font-weight: 700; color: #1d4a5c; }
 .island-greeter { width: 120px; height: 120px; object-fit: contain; flex: none; filter: drop-shadow(0 6px 4px #00698233); }
 
-/* ---------- Filter pills ---------- */
-.adventure-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-block-end: 6px; }
-.adventure-filters button {
+/* ---------- Jump bar and sections ---------- */
+.section-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-block-end: 8px; }
+.section-jump a {
   display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 20px;
   border-radius: 999px; border: 2px solid var(--card-edge); background: var(--card);
-  font-weight: 800; color: var(--lagoon-ink);
+  font-weight: 800; color: var(--lagoon-ink); text-decoration: none; box-shadow: 0 3px 0 #0b3a4f14;
 }
-.adventure-filters button[aria-pressed=true] { background: var(--lagoon-deep); border-color: var(--lagoon-deep); color: #fff; box-shadow: 0 3px 0 #06394a; }
-.pill-icon { width: 22px; height: 22px; stroke-width: 3.5; }
-.adventure-count { font-size: .95rem; color: #3c5d69; margin: 0 0 14px; }
+.section-jump a:hover { border-color: var(--lagoon-deep); }
+.section-jump a:focus-visible { outline: 4px solid var(--lagoon-deep); outline-offset: 3px; }
+.hub-section { margin-block-start: 34px; scroll-margin-block-start: 90px; }
+.hub-section-head { display: flex; align-items: center; gap: 14px; margin-block-end: 14px; }
+.hub-section-emoji { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 18px; background: var(--card); border: 2px solid var(--card-edge); font-size: 1.8rem; box-shadow: 0 3px 0 #0b3a4f14; }
+.hub-section-head h2 { margin: 0; font: 800 clamp(1.5rem, 3vw, 2rem)/1.1 "Baloo 2", "Nunito", sans-serif; color: var(--lagoon-ink); }
+.hub-section-head p { margin: 2px 0 0; color: #2a4d5a; font-weight: 700; }
+.hub-section-count { display: inline-block; margin-inline-start: 6px; padding: 0 10px; border-radius: 999px; background: #e3f4f8; color: #1d4a5c; font-size: .85rem; }
+.subject-group + .subject-group { margin-block-start: 22px; }
+.subject-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 800 1.15rem/1.2 "Baloo 2", "Nunito", sans-serif; color: var(--subject-text); }
+.subject-group h3 .subject-shape { width: 16px; height: 16px; }
+.hub-section-more { display: inline-block; margin-block-start: 14px; font-weight: 800; color: var(--lagoon-deep); }
 
 /* ---------- App cards ---------- */
 .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
@@ -106,11 +115,12 @@ body { background: linear-gradient(180deg, var(--lagoon-sky) 0, #f1fbf8 420px, v
 .app-card:hover { border-color: var(--subject-tile); }
 .app-card:focus-visible { outline: 4px solid var(--subject-tile); outline-offset: 3px; }
 .app-tile {
-  display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px;
-  background: var(--subject-tile); color: #fff; box-shadow: inset 0 -5px 0 #00000026;
+  display: grid; place-items: center; width: 84px; height: 84px; border-radius: 22px; overflow: hidden;
+  background: var(--subject-wash); color: #fff; box-shadow: inset 0 0 0 3px var(--subject-tile), 0 3px 0 #0b3a4f1a;
 }
+.app-tile img { width: 100%; height: 100%; object-fit: contain; }
 .app-tile.small { width: 56px; height: 56px; border-radius: 16px; flex: none; }
-.subject-arabic .app-tile { box-shadow: inset 0 -5px 0 #00000026, 0 0 0 3px var(--arabic-accent); }
+.subject-arabic .app-tile { box-shadow: inset 0 0 0 3px var(--subject-tile), 0 0 0 3px var(--arabic-accent); }
 .app-icon { width: 60%; height: 60%; }
 .app-body { display: grid; gap: 6px; min-width: 0; }
 .app-title { font: 800 1.2rem/1.2 "Baloo 2", "Nunito", sans-serif; overflow-wrap: anywhere; }
@@ -188,11 +198,11 @@ body { background: linear-gradient(180deg, var(--lagoon-sky) 0, #f1fbf8 420px, v
 
 /* ---------- Motion (only when the user hasn't asked to reduce it) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .app-card, .resume-bar, .adventure-filters button { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease; }
+  .peek-card img:first-child { transition: transform .2s ease; }
+  .peek-card:hover img:first-child { transform: scale(1.03); }
+  .app-card, .resume-bar, .section-jump a { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease; }
   .app-card:hover, .resume-bar:hover { transform: translateY(-3px); box-shadow: 0 4px 0 #0b3a4f1c, 0 16px 28px #0b3a4f1c; }
-  .app-card:active, .resume-bar:active, .adventure-filters button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b3a4f1c; }
-  .app-grid { animation: grid-in .25s ease both; }
-  @keyframes grid-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .app-card:active, .resume-bar:active, .section-jump a:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b3a4f1c; }
   .settings-drawer[open] { animation: drawer-in .2s ease both; }
   @keyframes drawer-in { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
   [dir=rtl] .settings-drawer[open] { animation-name: drawer-in-rtl; }
@@ -208,16 +218,20 @@ body { background: linear-gradient(180deg, var(--lagoon-sky) 0, #f1fbf8 420px, v
 .high-contrast body { background: #000; }
 .high-contrast .hub-header { background: #000; border-bottom: 2px solid #fff; }
 .high-contrast .hub-brand, .high-contrast .kid-nav a, .high-contrast .app-card, .high-contrast .resume-bar,
-.high-contrast .island-welcome p, .high-contrast .app-description, .high-contrast .adventure-count,
-.high-contrast .settings-button, .high-contrast .adventure-filters button { color: #fff; }
+.high-contrast .island-welcome p, .high-contrast .app-description,
+.high-contrast .settings-button, .high-contrast .section-jump a, .high-contrast .hub-section-head :is(h2, p), .high-contrast .subject-group h3,
+.high-contrast .peek-row h3, .high-contrast .peek-name, .high-contrast .hub-section-more { color: #fff; }
 .high-contrast .island-welcome { background: #000; border-color: #fff; }
 .high-contrast .island-welcome::before { display: none; }
 .high-contrast .island-welcome h1, .high-contrast .island-welcome h1 em { color: #fff; }
 .high-contrast .app-card { background: #000; }
 .high-contrast .app-tile { border: 2px solid #fff; }
 .high-contrast .badge-type, .high-contrast .badge-grade { background: #000; color: #fff; border: 1px solid #fff; }
-.high-contrast .adventure-filters button { background: #000; border-color: #fff; }
-.high-contrast .adventure-filters button[aria-pressed=true] { background: #fff; color: #000; }
+.high-contrast :is(.section-jump a, .hub-section-emoji, .peek-card, .peek-arrows button) { background: #000; border-color: #fff; color: #fff; }
+.high-contrast .hub-section-count { background: #fff; color: #000; }
+.high-contrast .peek-dialog { background: #000; color: #fff; border-color: #fff; }
+.high-contrast .peek-dialog :is(h2, p, button) { color: #fff; }
+.high-contrast .peek-dialog-actions button, .high-contrast .peek-close { background: #000; border-color: #fff; }
 .high-contrast .kid-nav a:hover { background: #163340; }
 
 .high-contrast .worksheet-spotlight { background: #000; border-color: #fff; }
@@ -245,8 +259,14 @@ body { background: linear-gradient(180deg, var(--lagoon-sky) 0, #f1fbf8 420px, v
   .island-welcome { padding: 14px 16px; min-height: 0; margin-block-end: 12px; }
   .island-welcome h1 { font-size: 1.75rem; }
   .island-greeter { width: 76px; height: 76px; }
-  .adventure-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .adventure-filters button { justify-content: center; padding-inline: 10px; min-height: 46px; }
+  .section-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-jump a { justify-content: center; padding-inline: 10px; min-height: 46px; }
+  .hub-section { margin-block-start: 26px; }
+  .hub-section-emoji { width: 46px; height: 46px; font-size: 1.5rem; border-radius: 14px; }
+  .peek-track { grid-auto-columns: 78%; }
+  .peek-arrows { display: none; }
+  .peek-dialog-actions { grid-template-columns: 1fr 1fr; }
+  .peek-dialog-actions .primary { grid-column: 1 / -1; grid-row: 1; }
   .app-card { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 12px 14px; }
   .app-body { gap: 4px; }
   .app-badges { gap: 4px; }
@@ -257,3 +277,45 @@ body { background: linear-gradient(180deg, var(--lagoon-sky) 0, #f1fbf8 420px, v
   .learner-form-row { grid-template-columns: 1fr; }
   .avatar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* ---------- Peek inside: screenshot gallery ---------- */
+/* min-width: 0 keeps the scrolling rows inside the page instead of widening it. */
+.island-launcher, .hub-section, .peek-row { min-width: 0; }
+.peek-track { max-width: 100%; position: relative; }
+/* Positioned so the visually hidden label stays inside the scrolling row. */
+.peek-card { position: relative; }
+.peek-row + .peek-row { margin-block-start: 20px; }
+.peek-row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 8px; }
+.peek-row h3 { margin: 0; font: 800 1.15rem/1.2 "Baloo 2", "Nunito", sans-serif; color: var(--lagoon-ink); }
+.peek-arrows { display: flex; gap: 8px; }
+.peek-arrows button { display: grid; place-items: center; line-height: 1; padding: 0; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--card-edge); background: var(--card); font-size: 1.2rem; font-weight: 800; color: var(--lagoon-ink); }
+.peek-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 24vw, 290px); gap: 14px;
+  margin: 0; padding: 4px 4px 14px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+}
+.peek-track li { scroll-snap-align: start; }
+.peek-card {
+  display: grid; width: 100%; padding: 0; overflow: hidden; border-radius: 20px; text-align: start;
+  border: 2px solid var(--card-edge); background: var(--card); box-shadow: var(--shadow); color: var(--lagoon-ink); cursor: zoom-in;
+}
+.peek-card:hover { border-color: var(--subject-tile); }
+.peek-card:focus-visible { outline: 4px solid var(--subject-tile); outline-offset: 3px; }
+.peek-card > img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--subject-wash); border-bottom: 2px solid var(--card-edge); }
+.peek-name { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-weight: 800; }
+.peek-name img { width: 32px; height: 32px; object-fit: contain; flex: none; }
+
+.peek-dialog {
+  width: min(880px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 18px; overflow: auto;
+  border: 3px solid var(--subject-tile); border-radius: 26px; background: var(--card); color: var(--lagoon-ink); box-shadow: 0 30px 60px #0b3a4f55;
+}
+.peek-dialog::backdrop { background: #06273acc; }
+.peek-dialog-head { display: flex; align-items: center; gap: 12px; margin-block-end: 12px; }
+.peek-dialog-head img { width: 48px; height: 48px; object-fit: contain; }
+.peek-dialog-head h2 { flex: 1; margin: 0; font: 800 1.5rem/1.15 "Baloo 2", "Nunito", sans-serif; }
+.peek-close { display: grid; place-items: center; line-height: 1; padding: 0; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--card-edge); background: var(--card); font-size: 1.1rem; font-weight: 800; color: var(--lagoon-ink); }
+.peek-big { width: 100%; height: auto; border-radius: 16px; border: 2px solid var(--card-edge); }
+.peek-dialog > p { margin: 12px 0; font-weight: 700; color: #2a4d5a; }
+.peek-dialog-actions { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; }
+.peek-dialog-actions button { min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--card-edge); background: var(--card); font-weight: 800; color: var(--lagoon-ink); }
+.peek-dialog-actions .primary { display: grid; place-items: center; min-height: 48px; text-align: center; text-decoration: none; }
+@media print { .section-jump, .peek { display: none; } }
